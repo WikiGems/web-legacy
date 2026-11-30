@@ -1,0 +1,70 @@
+name: Production Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Release tag (e.g. v0.2.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Plan only (do not deploy)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+env:
+  LEFTHOOK: "0"
+
+jobs:
+  release:
+    name: Release to Production
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.run.outputs.url }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref_name }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+          PUBLISH_RELEASE: ${{ github.event_name == 'push' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TURSO_API_TOKEN: ${{ secrets.TURSO_API_TOKEN }}
+          TURSO_ORG: ${{ vars.TURSO_ORG }}
+          TURSO_GROUP: ${{ vars.TURSO_GROUP }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SPONSOR_SECRET_KEY: ${{ secrets.SPONSOR_SECRET_KEY }}
+          MINT_AUTHORITY_SECRET_KEY: ${{ secrets.MINT_AUTHORITY_SECRET_KEY }}
+          WIKIGEMS_CUSTOM_DOMAIN: ${{ vars.WIKIGEMS_CUSTOM_DOMAIN }}
+          PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
+          BETTER_AUTH_URL: ${{ vars.BETTER_AUTH_URL }}
+          PASSKEY_RP_ID: ${{ vars.PASSKEY_RP_ID }}
+          PASSKEY_ORIGIN: ${{ vars.PASSKEY_ORIGIN }}
+          TRUSTED_ORIGINS: ${{ vars.TRUSTED_ORIGINS }}
+          SOLANA_RPC_URL: ${{ vars.SOLANA_RPC_URL }}
+          SOLANA_CLUSTER: ${{ vars.SOLANA_CLUSTER }}
+          WIKIGEMS_PROGRAM_ID: ${{ vars.WIKIGEMS_PROGRAM_ID }}
+          USDC_MINT: ${{ vars.USDC_MINT }}
+          TREASURY_WALLET: ${{ vars.TREASURY_WALLET }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+        run: bun infra/scripts/ci-release.ts

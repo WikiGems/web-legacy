@@ -1,72 +1,51 @@
 # Development workflow
 
-`main` is protected. Nothing is committed to it directly: every change arrives
-through a pull request that passes CI.
+`main` is protected; every change arrives via a pull request that passes `CI`.
+See [`infrastructure.md`](infrastructure.md) for Alchemy IaC, environment secrets,
+and rollback notes.
 
-## The loop
+## Day-to-day loop
 
 ```sh
 git switch -c <topic>          # branch off main
 # ...work, commit...
-git push -u origin <topic>     # pre-push hook runs the full check suite
-gh pr create                   # CI runs; merge when green
+git push -u origin <topic>     # pre-push hook runs checks
+gh pr create                   # CI + ephemeral PR preview run; merge when green
+git switch main && git pull    # post-merge hook prunes merged local branches
 ```
 
-Merges are squash or rebase only, so `main` stays linear.
+## Local checks & hooks
 
-## Checks
+`bun run check` runs formatting (`oxfmt`), linting (`oxlint`), typechecking
+(root + workspaces including `@wikigems/infra`), and Vitest (`bun --bun vitest`
+— always use `bun run test`, not bare `vitest`, because tests use `bun:*` APIs).
 
-| Check  | Tool   | Command                                         |
-| ------ | ------ | ----------------------------------------------- |
-| Format | oxfmt  | `bun run format:check` (fix: `bun run format`)  |
-| Lint   | oxlint | `bun run lint` (fix: `bun run lint:fix`)        |
-| Types  | tsc    | `bun run typecheck && bun run check:workspaces` |
-| Tests  | vitest | `bun run test` (watch: `bun run test:watch`)    |
+Lefthook ([`lefthook.yml`](../lefthook.yml)) installs on `bun install`:
+- **pre-commit**: formats/lints staged files, typechecks, runs related tests.
+- **pre-push**: runs full checks and blocks direct pushes to `main`.
+- **post-merge**: prunes merged & squash-merged local branches after pulling `main`.
 
-`bun run check` runs all of them. Tests import from `vitest`, but run under the Bun
-runtime (`bun --bun vitest`) because several use `bun:sqlite` and `Bun.*`.
-Always use `bun run test`, not bare `vitest`.
+Skip once with `LEFTHOOK=0 git commit ...`. The Rust/Solana program
+(`check:program`, `test:program`) requires the Solana SBF toolchain and stays local.
 
-Formatting covers code, JSON and CSS, not Markdown. Config lives in
-`.oxfmtrc.json`, `.oxlintrc.json` and `vitest.config.ts`.
+## Branch garbage collection
 
-## Git hooks (lefthook)
+GitHub auto-deletes remote branches on PR merge (`delete_branch_on_merge`).
+Locally, because `main` uses squash merges, plain `git branch --merged` misses
+squash-merged branches — use `bun run git:prune:dry` or `bun run git:prune`
+(also triggered automatically by the `post-merge` hook).
 
-Installed automatically by `bun install`.
-
-- **pre-commit**: formats staged files (and re-stages them), lints them,
-  typechecks, and runs only the tests related to the staged files.
-- **pre-push**: runs the same checks as CI over the whole repo, and refuses any
-  push that targets `main`.
-
-Skip once with `LEFTHOOK=0 git commit ...`. CI re-runs everything, so skipping
-only defers the failure.
-
-## CI
-
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`:
-four parallel jobs (format, lint, typecheck, test) and a final `CI` job that
-fails unless all of them succeeded. Only `CI` is a required check, so jobs can
-be added or renamed without changing repository settings. Actions are pinned to
-commit SHAs (Dependabot keeps them current), and the workflow has read-only
-permissions.
-
-The Rust program (`check:program`, `test:program`) is not part of CI yet: it
-needs the Solana toolchain.
-
-## Branch protection
-
-The rules live in `.github/rulesets/protect-main.json`: pull request required,
-the `CI` check required and up to date with `main`, linear history, no force
-pushes, no deletion, and no bypass actors. Applying a ruleset needs repository
-admin rights:
+## Cutting a production release & rolling back
 
 ```sh
-gh api -X POST repos/WikiGems/web-legacy/rulesets \
-  --input .github/rulesets/protect-main.json
+git switch main && git pull
+bun run release:tag v0.2.0 --push
 ```
 
-To change it later, edit the JSON and `PUT` it to
-`repos/WikiGems/web-legacy/rulesets/<id>` (`gh api repos/WikiGems/web-legacy/rulesets`
-lists ids). Requiring zero approvals suits a solo maintainer; raise
-`required_approving_review_count` when there is a team.
+This creates and pushes an annotated SemVer tag at `origin/main`, triggering
+[`.github/workflows/release.yml`](../.github/workflows/release.yml).
+
+To roll back an incident, run **GitHub → Actions → Production Rollback**
+([`rollback.yml`](../.github/workflows/rollback.yml)) with `mode: instant`
+(switches Cloudflare traffic back to the previous Worker version in seconds) or
+`mode: redeploy-tag` with a previous `vX.Y.Z` tag.
