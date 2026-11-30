@@ -93,11 +93,7 @@ jobs:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         with:
-          command: |
-            gitleaks detect --source . --no-git --config .gitleaks.toml --redact --verbose
-            if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE" ] && [ -n "$PR_HEAD" ]; then
-              gitleaks detect --source . --log-opts="${PR_BASE}..${PR_HEAD}" --config .gitleaks.toml --redact --verbose
-            fi
+          command: bun infra/scripts/ci-secret-scan.ts
 
   # Single required status check referenced by branch protection.
   ci:
