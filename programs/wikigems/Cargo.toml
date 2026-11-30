@@ -27,7 +27,7 @@ mpl-core.workspace = true
 [dev-dependencies]
 litesvm.workspace = true
 solana-account = "4"
-solana-clock = "3.2"
+solana-clock = "4.0"
 solana-program-option = "3"
 solana-program-pack = "3"
 solana-keypair = "3"
