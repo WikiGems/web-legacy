@@ -6,17 +6,14 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Least privilege: these jobs only read the repository.
 permissions:
   contents: read
 
-# A newer push to the same PR supersedes the older run; main runs are never cancelled.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # `bun install` runs the `prepare` script, which installs git hooks. Not wanted in CI.
   LEFTHOOK: "0"
 
 jobs:
@@ -26,11 +23,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # Bun version comes from `packageManager` in package.json.
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
       - run: bun run format:check
 
   lint:
@@ -39,10 +33,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
       - run: bunx oxlint --deny-warnings
 
   typecheck:
@@ -51,12 +43,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - run: bun run check:workspaces
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: bun run typecheck && bun run check:workspaces
 
   build:
     name: Build & Architecture
@@ -64,12 +53,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
-      - run: bun run check:architecture
-      - run: bun run build
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: bun run check:architecture && bun run build
 
   migrations:
     name: Database Migrations
@@ -77,10 +63,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
       - run: bun run db:check
 
   test:
@@ -89,43 +73,33 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - run: bun install --frozen-lockfile
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
       - run: bun run test
 
   secrets:
-    name: Secret Scan (gitleaks)
+    name: Secret Scan (Flox / gitleaks)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install gitleaks CLI
-        env:
-          GITLEAKS_VERSION: "8.30.1"
-        run: |
-          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
-            | tar -xz -C /usr/local/bin gitleaks
-          gitleaks version
-      - name: Scan repository for leaked secrets
+      - uses: flox/install-flox-action@5bb9eaaffbeaa699a8251a1ae21ecf4c8e0e37d4 # v2.7.0
+      - uses: flox/activate-action@6abc249840d01f0c59473f21ba74821564d320b7 # v2.0.0
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          gitleaks detect --source . --no-git --config .gitleaks.toml --redact --verbose
-          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE" ] && [ -n "$PR_HEAD" ]; then
-            gitleaks detect --source . --log-opts="${PR_BASE}..${PR_HEAD}" --config .gitleaks.toml --redact --verbose
-          fi
+        with:
+          command: |
+            gitleaks detect --source . --no-git --config .gitleaks.toml --redact --verbose
+            if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE" ] && [ -n "$PR_HEAD" ]; then
+              gitleaks detect --source . --log-opts="${PR_BASE}..${PR_HEAD}" --config .gitleaks.toml --redact --verbose
+            fi
 
-  # The single required status check. Branch protection points at this job, so jobs can be
-  # added, renamed or split above without touching repository settings. `always()` makes it
-  # run (and fail) when an upstream job fails or is cancelled instead of being skipped,
-  # because a skipped required check counts as passing.
+  # Single required status check referenced by branch protection.
   ci:
     name: CI
     if: always()
@@ -137,10 +111,6 @@ jobs:
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "job results: $RESULTS"
           for result in $RESULTS; do
-            if [ "$result" != "success" ]; then
-              echo "::error::At least one required job did not succeed."
-              exit 1
-            fi
+            [ "$result" = "success" ] || { echo "::error::Job failed ($RESULTS)"; exit 1; }
           done

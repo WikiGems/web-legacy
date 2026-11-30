@@ -72,12 +72,12 @@ squash-merged local branches. Branch cleanup is automated on both sides:
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| [`ci.yml`](../.github/workflows/ci.yml) | PR, push to `main` | Format, lint, typecheck (+ `infra`), build & architecture, migration smoke check, Vitest, Gitleaks secret scan, and single required `CI` gate |
-| [`preview.yml`](../.github/workflows/preview.yml) | PR open/sync/close | Deploys an isolated Alchemy preview (`pr-<N>` Worker + R2 + ephemeral Turso DB), runs migrations + live smoke check, comments preview URL, and destroys all preview resources when closed |
-| [`release.yml`](../.github/workflows/release.yml) | Tag `v*`, manual | Verifies tag is on `main`, runs full checks & build, deploys `prod` via Alchemy with version tag, applies migrations, runs smoke test with **automatic rollback on failure**, and creates a GitHub Release |
-| [`rollback.yml`](../.github/workflows/rollback.yml) | Manual dispatch | Instant (<5s) Cloudflare Worker version rollback or full Alchemy tag redeploy + smoke verification |
-| [`infra-github.yml`](../.github/workflows/infra-github.yml) | Changes to `infra/github.run.ts` | Plans on PRs and reconciles GitHub settings, rulesets, and environments on `main` |
-| [`branch-gc.yml`](../.github/workflows/branch-gc.yml) | Weekly Sunday, manual | Cleans up orphaned merged remote branches |
+| [`ci.yml`](../.github/workflows/ci.yml) | PR, push to `main` | Format, lint, typecheck (+ `infra`), build & architecture, migration smoke check, Vitest, Flox/Nix-pinned Gitleaks secret scan, and single required `CI` gate |
+| [`preview.yml`](../.github/workflows/preview.yml) | PR open/sync/close | Thin YAML calling [`infra/scripts/ci-preview.ts`](../infra/scripts/ci-preview.ts): deploys isolated Alchemy preview (`pr-<N>` Worker + R2 + ephemeral Turso DB), runs migrations + smoke check, comments preview URL, and destroys on PR close |
+| [`release.yml`](../.github/workflows/release.yml) | Tag `v*`, manual | Thin YAML calling [`infra/scripts/ci-release.ts`](../infra/scripts/ci-release.ts): verifies tag is on `main`, runs checks & build, deploys `prod` via Alchemy with version tag, applies migrations, runs smoke test with **automatic rollback on failure**, and creates a GitHub Release |
+| [`rollback.yml`](../.github/workflows/rollback.yml) | Manual dispatch | Thin YAML calling [`infra/scripts/ci-rollback.ts`](../infra/scripts/ci-rollback.ts): instant (<5s) Cloudflare Worker version rollback or full Alchemy tag redeploy + smoke verification |
+| [`infra-github.yml`](../.github/workflows/infra-github.yml) | Changes to `infra/github.run.ts` | Thin YAML calling [`infra/scripts/ci-infra-github.ts`](../infra/scripts/ci-infra-github.ts): plans on PRs and reconciles GitHub settings, rulesets, and environments on `main` |
+| [`branch-gc.yml`](../.github/workflows/branch-gc.yml) | Weekly Sunday, manual | Thin YAML calling [`infra/scripts/ci-branch-gc.ts`](../infra/scripts/ci-branch-gc.ts): cleans up orphaned merged remote branches |
 | [`e2e.yml`](../.github/workflows/e2e.yml) | Nightly, manual | Runs Playwright browser E2E checks (`bun run test:e2e`) |
 
 The Rust program (`check:program`, `test:program`) requires the Solana SBF
