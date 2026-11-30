@@ -17,7 +17,7 @@ if (!stageArg) {
 
 const stage = resolveStageConfig(stageArg);
 const customDomain = process.env.WIKIGEMS_CUSTOM_DOMAIN?.trim();
-if (stage.isProd && customDomain) {
+if (stage.kind === "prod" && customDomain) {
   console.log(`https://${customDomain}`);
   process.exit(0);
 }

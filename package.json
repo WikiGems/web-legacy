@@ -20,7 +20,6 @@
     "infra:github:deploy": "bun run --cwd infra alchemy deploy github.run.ts",
     "db:migrate": "bun --no-env-file scripts/with-env.ts run bun --no-env-file scripts/migrate.ts",
     "db:migrate:stage": "bun --no-env-file infra/scripts/migrate-turso.ts",
-    "db:check": "bun scripts/check-migrations.ts",
     "db:generate": "bun --no-env-file scripts/with-env.ts run bun --no-env-file scripts/generate-auth-schema.ts",
     "git:prune": "bun scripts/git-prune.ts",
     "git:prune:dry": "bun scripts/git-prune.ts --dry-run",

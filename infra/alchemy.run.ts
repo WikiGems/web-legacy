@@ -7,16 +7,6 @@ import * as Option from "effect/Option";
 import { readRuntimeConfig, resolveStageConfig } from "./src/stage";
 import { wikigemsState } from "./src/state";
 
-/**
- * WikiGems application & cloud infrastructure stack (pure TypeScript + Effect).
- *
- * Manages per-stage:
- * - Turso libSQL database (protected in `prod`, isolated & ephemeral per PR in `pr-*`)
- * - Scoped, expiring Turso database auth token (bound as a Worker secret)
- * - Cloudflare R2 private avatar bucket (protected in `prod`, auto-emptied on PR teardown)
- * - Cloudflare Worker serving `worker/index.ts`, `dist/client` static SPA assets,
- *   maintenance crons (`prod`), secrets, and version metadata for instant rollbacks.
- */
 export default Alchemy.Stack(
   "wikigems",
   {
@@ -32,15 +22,15 @@ export default Alchemy.Stack(
       ? yield* Turso.Group("TursoGroup", {
           name: config.tursoGroup,
           location: config.tursoLocation,
-          deleteProtection: stage.isProd,
-        }).pipe(Alchemy.RemovalPolicy.protect(stage.isProd))
+          deleteProtection: stage.deleteProtection,
+        }).pipe(Alchemy.RemovalPolicy.protect(stage.deleteProtection))
       : Turso.Group.lookup({ name: config.tursoGroup });
 
     const database = yield* Turso.Database("Database", {
       name: stage.databaseName,
       group: tursoGroup.name,
-      deleteProtection: stage.isProd,
-    }).pipe(Alchemy.RemovalPolicy.protect(stage.isProd));
+      deleteProtection: stage.deleteProtection,
+    }).pipe(Alchemy.RemovalPolicy.protect(stage.deleteProtection));
 
     const databaseToken = yield* Turso.DatabaseToken("DatabaseToken", {
       database: database.name,
@@ -51,7 +41,7 @@ export default Alchemy.Stack(
     const avatars = yield* Cloudflare.R2.Bucket("Avatars", {
       name: stage.avatarsBucketName,
       publicAccess: false,
-      forceDestroy: !stage.isProd,
+      forceDestroy: stage.forceDestroyBucket,
       lifecycleRules: [
         {
           id: "abort-incomplete-multipart-uploads",
@@ -61,7 +51,7 @@ export default Alchemy.Stack(
           },
         },
       ],
-    }).pipe(Alchemy.RemovalPolicy.protect(stage.isProd));
+    }).pipe(Alchemy.RemovalPolicy.protect(stage.deleteProtection));
 
     const optionalSecrets: Record<string, unknown> = {};
     if (Option.isSome(config.resendApiKey)) {
@@ -87,6 +77,11 @@ export default Alchemy.Stack(
           }
         : undefined;
 
+    const customDomain =
+      config.kind === "prod" && Option.isSome(config.customDomain)
+        ? { name: config.customDomain.value }
+        : undefined;
+
     const web = yield* Cloudflare.Worker("Web", {
       name: stage.workerName,
       main: "../worker/index.ts",
@@ -104,9 +99,7 @@ export default Alchemy.Stack(
       },
       crons: [...stage.crons],
       workersDev: stage.workersDev,
-      ...(Option.isSome(config.customDomain)
-        ? { domain: { name: config.customDomain.value } }
-        : {}),
+      ...(customDomain ? { domain: customDomain } : {}),
       ...(versionMeta ? { version: versionMeta } : {}),
       env: {
         AVATARS: avatars,

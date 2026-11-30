@@ -88,7 +88,7 @@ const getActiveWorktreeBranches = (cwd: string): Set<string> => {
   return branches;
 };
 
-export const isSquashMerged = (
+const isSquashMerged = (
   branch: string,
   baseRef: string,
   cwd: string,

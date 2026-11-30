@@ -35,16 +35,6 @@ if (mode === "instant") {
     ],
     {
       env: {
-        TURSO_GROUP: process.env.TURSO_GROUP || "default",
-        SOLANA_RPC_URL:
-          process.env.SOLANA_RPC_URL || "https://api.devnet.solana.com",
-        SOLANA_CLUSTER: process.env.SOLANA_CLUSTER || "devnet",
-        WIKIGEMS_PROGRAM_ID:
-          process.env.WIKIGEMS_PROGRAM_ID ||
-          "3KBQ1Y9YZbKmYKhnXM1u8fcEBHEtizgW3hcBZSYnuUjL",
-        USDC_MINT:
-          process.env.USDC_MINT ||
-          "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
         WIKIGEMS_RELEASE_TAG: targetTag,
         WIKIGEMS_RELEASE_MESSAGE: `Rollback to ${targetTag}: ${reason}`,
       },

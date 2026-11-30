@@ -65,7 +65,6 @@ if (mode === "deploy") {
     ],
     {
       env: {
-        TURSO_GROUP: process.env.TURSO_GROUP || "default",
         WIKIGEMS_RELEASE_TAG: stage,
         WIKIGEMS_RELEASE_MESSAGE: `PR #${prNumber} (${headSha})`,
       },
@@ -115,7 +114,6 @@ if (mode === "deploy") {
     ],
     {
       env: {
-        TURSO_GROUP: process.env.TURSO_GROUP || "default",
         BETTER_AUTH_SECRET:
           process.env.BETTER_AUTH_SECRET || "teardown-placeholder-secret",
       },
