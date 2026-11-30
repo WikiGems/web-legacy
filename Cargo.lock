@@ -4862,7 +4862,7 @@ dependencies = [
  "litesvm",
  "mpl-core",
  "solana-account",
- "solana-clock 3.2.1",
+ "solana-clock 4.0.0",
  "solana-keypair",
  "solana-message 4.6.0",
  "solana-program-option",
