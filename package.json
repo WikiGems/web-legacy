@@ -73,7 +73,7 @@
     "@solana-program/memo": "0.16.0",
     "@solana-program/token": "0.18.0",
     "@solana/kit": "8.6.0",
-    "@solana/web3.js": "1.99.0",
+    "@solana/web3.js": "3.2.1",
     "@solidjs/web": "2.0.1",
     "@tanstack/solid-router": "2.0.0-rc.10",
     "@ui-sdk/core": "^0.1.0-beta.23",
