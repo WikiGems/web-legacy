@@ -75,7 +75,7 @@
     "@solana/kit": "8.6.0",
     "@solana/web3.js": "1.99.0",
     "@solidjs/web": "2.0.1",
-    "@tanstack/solid-router": "2.0.0-rc.10",
+    "@tanstack/solid-router": "2.0.0-rc.12",
     "@ui-sdk/core": "^0.1.0-beta.23",
     "@ui-sdk/solid": "^0.1.0-beta.23",
     "@wikigems/client": "workspace:*",
