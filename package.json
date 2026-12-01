@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "WikiGems \u2014 the Wikipedia trading card game. One article, one 1-of-1 card, minted on Solana.",
+  "description": "WikiGems — the Wikipedia trading card game. One article, one 1-of-1 card, minted on Solana.",
   "scripts": {
     "dev": "bun --no-env-file scripts/with-env.ts run bun --no-env-file scripts/dev.ts",
     "dev:web": "bun --no-env-file scripts/with-env.ts run vite --port 5173",
@@ -76,6 +76,8 @@
     "@solana/web3.js": "1.99.0",
     "@solidjs/web": "2.0.1",
     "@tanstack/solid-router": "2.0.0-rc.10",
+    "@ui-sdk/core": "^0.1.0-beta.23",
+    "@ui-sdk/solid": "^0.1.0-beta.23",
     "@wikigems/client": "workspace:*",
     "@wikigems/domain": "workspace:*",
     "better-auth": "1.7.10",

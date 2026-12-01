@@ -1,24 +1,26 @@
-import { createSignal, For, omit, onSettled } from "solid-js";
+import { createMemo, For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import {
+  OTPInput as UiOtpInput,
+  OTPInputGroup,
+  OTPInputSlot,
+} from "@ui-sdk/solid/otp-input";
 
 const PATTERNS = {
-  numbers: /^[0-9]$/,
-  letters: /^[a-zA-Z]$/,
-  both: /^[a-zA-Z0-9]$/,
+  numbers: "digits",
+  letters: "letters",
+  both: "alphanumeric",
 } as const;
 
 export type OtpStatus = "idle" | "error";
 
-const padded = (code: string, length: number) =>
-  Array.from({ length }, (_, index) => code[index] ?? "");
-
 /**
- * A one-time-code field made of one input per character. Typing advances,
- * Backspace retreats, and a whole code arriving at once (paste, SMS autofill)
- * fills every cell from the one that received it.
+ * A one-time-code field powered by Vercel UI SDK OTPInput: one native input
+ * drives the visual slots with full paste, SMS/email autofill, undo and
+ * keyboard selection support.
  */
 export function OtpInput(
-  props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> & {
+  props: Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange" | "style"> & {
     length?: number;
     type?: keyof typeof PATTERNS;
     status?: OtpStatus;
@@ -40,118 +42,61 @@ export function OtpInput(
     "onChange",
     "onComplete",
     "class",
+    "role",
+    "aria-label",
+    "aria-describedby",
   );
   const length = () => props.length ?? 6;
   const type = () => props.type ?? "numbers";
-  const [slots, setSlots] = createSignal(padded("", length()));
-  const inputs: HTMLInputElement[] = [];
-
-  const commit = (next: string[]) => {
-    setSlots(next);
-    const code = next.join("");
-    props.onChange?.(code);
-    if (next.every(Boolean)) props.onComplete?.(code);
-  };
-  const focusAt = (index: number) => {
-    const input = inputs[Math.min(Math.max(index, 0), length() - 1)];
-    input?.focus();
-    input?.select();
-  };
-  const accept = (raw: string) =>
-    raw.split("").filter((char) => PATTERNS[type()].test(char));
-
-  const handleInput = (index: number, input: HTMLInputElement) => {
-    const chars = accept(input.value);
-    const current = slots();
-    // Typing into a filled cell appends, so keep only the new character.
-    const typed =
-      chars.length === 1
-        ? chars[0]
-        : chars.length === 2 && chars[0] === current[index]
-          ? chars[1]
-          : null;
-    if (typed !== null && typed !== undefined) {
-      input.value = typed;
-      commit(current.map((slot, i) => (i === index ? typed : slot)));
-      focusAt(index + 1);
-    } else if (chars.length > 1) {
-      // A paste or autofill delivers the whole code at once.
-      const next = [...current];
-      const room = Math.min(chars.length, length() - index);
-      chars.slice(0, room).forEach((char, offset) => {
-        next[index + offset] = char;
-      });
-      commit(next);
-      focusAt(index + room);
-    } else {
-      input.value = current[index] ?? "";
-    }
-  };
-
-  const handleKeyDown = (index: number, event: KeyboardEvent) => {
-    const current = slots();
-    if (event.key === "Backspace") {
-      event.preventDefault();
-      if (current[index]) {
-        commit(current.map((slot, i) => (i === index ? "" : slot)));
-      } else {
-        commit(current.map((slot, i) => (i === index - 1 ? "" : slot)));
-        focusAt(index - 1);
-      }
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      focusAt(index - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      focusAt(index + 1);
-    }
-  };
-
-  onSettled(() => {
-    if (props.autoFocus) focusAt(0);
-  });
+  const indices = createMemo(() =>
+    Array.from({ length: length() }, (_, index) => index),
+  );
 
   return (
     <div
       {...rest}
-      data-slot="otp-input"
+      role={props.role ?? "group"}
+      aria-label={props["aria-label"]}
+      data-slot="otp-input-wrapper"
       data-status={props.status ?? "idle"}
-      class={["flex items-center justify-center gap-1.5", props.class]}
+      class={["flex items-center justify-center", props.class]}
     >
-      <For each={slots()} keyed={false}>
-        {(char, index) => (
-          <div
-            data-slot="otp-input-cell"
-            class="relative flex h-12 w-[clamp(2rem,10vw,2.5rem)] items-center justify-center"
-          >
-            <input
-              ref={(element) => (inputs[index] = element)}
-              type="text"
-              inputmode={type() === "numbers" ? "numeric" : "text"}
-              autocomplete={index === 0 ? "one-time-code" : "off"}
-              aria-label={`${type() === "numbers" ? "Digit" : "Character"} ${index + 1} of ${length()}`}
-              aria-invalid={props.status === "error" ? "true" : undefined}
-              disabled={props.disabled}
-              value={char()}
-              class={[
-                "input absolute inset-0 size-full p-0 text-center text-transparent caret-transparent selection:bg-transparent",
-                { "input-error": props.status === "error" },
-                props.slotClass,
-              ]}
-              onInput={(event) => handleInput(index, event.currentTarget)}
-              onKeyDown={(event) => handleKeyDown(index, event)}
-              onFocus={(event) => event.currentTarget.select()}
-            />
-            <span
-              data-slot="otp-input-char"
-              aria-hidden="true"
-              class="pointer-events-none text-lg font-medium"
-            >
-              {char()}
-            </span>
-          </div>
-        )}
-      </For>
+      <UiOtpInput
+        maxLength={length()}
+        pattern={PATTERNS[type()]}
+        inputMode={type() === "numbers" ? "numeric" : "text"}
+        autoComplete="one-time-code"
+        autofocus={props.autoFocus}
+        disabled={props.disabled}
+        aria-label={props["aria-label"] ?? "One-time code"}
+        aria-describedby={props["aria-describedby"]}
+        aria-invalid={props.status === "error" ? "true" : undefined}
+        data-status={props.status ?? "idle"}
+        class="ui-otp-root"
+        onValueChange={(value) => props.onChange?.(value)}
+        onValueCommit={(value) => props.onComplete?.(value)}
+      >
+        <OTPInputGroup class="ui-otp-group">
+          <For each={indices()}>
+            {(index) => (
+              <OTPInputSlot
+                index={index}
+                class={["ui-otp-slot", props.slotClass]}
+              >
+                {(slot) => (
+                  <span
+                    data-slot="otp-input-char"
+                    aria-hidden="true"
+                    class="leading-none"
+                  >
+                    {slot.char ?? ""}
+                  </span>
+                )}
+              </OTPInputSlot>
+            )}
+          </For>
+        </OTPInputGroup>
+      </UiOtpInput>
     </div>
   );
 }

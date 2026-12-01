@@ -43,10 +43,15 @@ async function glassColor({
 }
 
 export async function checkNavigationGlass(signedInPage: Page) {
-  // Desktop keeps a solid sidebar; the glass layer is hidden and builds no map.
-  const desktopGlass = signedInPage.locator(".app-navigation > .nav-glass");
-  assert(!(await desktopGlass.isVisible()));
-  assert.equal(await refractionFilterId(desktopGlass), null);
+  // The desktop sidebar is a floating glass capsule with its own filter.
+  const desktopGlass = signedInPage.locator(
+    '.app-navigation > .nav-glass[data-glass="refract"]',
+  );
+  await desktopGlass.waitFor();
+  assert(await refractionFilterId(desktopGlass));
+  await signedInPage.screenshot({
+    path: ".artifacts/navigation-liquid-glass-desktop.png",
+  });
   const browser = signedInPage.context().browser();
   assert(browser);
   const baseURL = new URL(signedInPage.url()).origin;
@@ -167,20 +172,15 @@ export async function checkNavigationGlass(signedInPage: Page) {
     let previousFilter = await refractionFilterId(barGlass);
     for (const width of [320, 375, 767, 1024, 390]) {
       await page.setViewportSize({ width, height: 844 });
-      const glass = page.locator(".app-navigation > .nav-glass");
-      if (width < 768) {
-        // The displacement map follows the bar's size.
-        await page.waitForFunction(
-          (previous) =>
-            document.querySelector(".app-navigation > .nav-glass svg filter")
-              ?.id !== previous,
-          previousFilter,
-        );
-        await barGlass.waitFor();
-        previousFilter = await refractionFilterId(barGlass);
-      } else {
-        await glass.waitFor({ state: "hidden" });
-      }
+      // The displacement map follows the bar's or sidebar's size.
+      await page.waitForFunction(
+        (previous) =>
+          document.querySelector(".app-navigation > .nav-glass svg filter")
+            ?.id !== previous,
+        previousFilter,
+      );
+      await barGlass.waitFor();
+      previousFilter = await refractionFilterId(barGlass);
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

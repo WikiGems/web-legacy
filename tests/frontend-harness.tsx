@@ -2,6 +2,7 @@ import { render } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { CardModal } from "../src/components/CardModal";
 import { DuelGame } from "../src/components/DuelGame";
+import { LiquidTheme } from "../src/components/LiquidTheme";
 import { MoneyAmount } from "../src/components/MoneyAmount";
 import { PackOpening } from "../src/components/PackOpening";
 import { SystemTheme } from "../src/components/SystemTheme";
@@ -106,6 +107,7 @@ function Harness() {
   return (
     <>
       <SystemTheme />
+      <LiquidTheme />
       <ToastHost />
       <Button onClick={() => setDialog("card")}>Open card</Button>
       <Button onClick={() => setDialog("pack")}>Open pack</Button>

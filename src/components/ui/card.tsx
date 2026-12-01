@@ -10,7 +10,7 @@ export function Card(props: DivProps) {
   return (
     <div
       {...rest}
-      class={["card card-border min-w-0 bg-base-100", props.class]}
+      class={["card card-border glass-card min-w-0 bg-base-100", props.class]}
     >
       {props.children}
     </div>

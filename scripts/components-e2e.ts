@@ -53,6 +53,9 @@ const server = Bun.serve({
       return new Response(stylesheet, {
         headers: { "content-type": "text/css" },
       });
+    if (path === "/api/auth/get-session") {
+      return Response.json({ user: { id: "fixture-user" } });
+    }
     if (path === "/api/trades") {
       trades.push(await request.json());
       return Response.json({ ok: true });
