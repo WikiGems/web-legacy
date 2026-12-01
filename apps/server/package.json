@@ -10,6 +10,6 @@
   },
   "dependencies": {
     "@wikigems/contracts": "workspace:*",
-    "effect": "4.0.5"
+    "effect": "4.1.5"
   }
 }

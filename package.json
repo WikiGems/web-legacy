@@ -83,7 +83,7 @@
     "better-auth": "1.7.10",
     "bs58": "6.0.0",
     "daisyui": "5.8.1",
-    "effect": "4.0.5",
+    "effect": "4.1.5",
     "kysely": "0.29.6",
     "lucide": "^1.75.0",
     "qrcode-generator": "2.0.4",
