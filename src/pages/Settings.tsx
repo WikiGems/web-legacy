@@ -43,7 +43,8 @@ export default function Settings() {
         <CardHeader>
           <CardTitle>Liquid UI</CardTitle>
           <CardDescription>
-            Tune the glass on the mobile navigation bar, More menu and listing
+            Tune the glass across navigation, buttons, cards, dialogs and
+            listing actions. Refraction bends the navigation and listing
             actions.
           </CardDescription>
         </CardHeader>
@@ -54,7 +55,7 @@ export default function Settings() {
               setLiquidUiPreferences({ mode: selected ? "on" : "off" })
             }
             label="Liquid UI"
-            description="Add refractive glass to floating panels. Turn it off for solid surfaces."
+            description="Add liquid glass across navigation, controls and floating surfaces. Turn it off for solid surfaces."
             data-testid="liquid-ui-toggle"
           />
           <For each={glassControls}>

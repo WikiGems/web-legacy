@@ -61,6 +61,9 @@ export default defineConfig({
       },
     }),
   ],
+  optimizeDeps: {
+    exclude: ["@ui-sdk/core"],
+  },
   build: {
     outDir: "dist/client",
     emptyOutDir: true,

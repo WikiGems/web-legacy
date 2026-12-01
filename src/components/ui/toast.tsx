@@ -1,4 +1,4 @@
-import { createMemo, For, onSettled, Show } from "solid-js";
+import { createEffect, createMemo, For, onSettled, Show } from "solid-js";
 import { Portal } from "@solidjs/web";
 import { Effect } from "effect";
 import { fromRef, getService } from "../../runtime";
@@ -72,14 +72,42 @@ function ToastCard(props: {
   );
 }
 
-/** The newest three notifications, newest last and closest to the corner. */
+/**
+ * The newest three notifications, newest last and closest to the corner.
+ * Uses `popover="manual"` so notifications stay in the top layer above open
+ * Vercel UI SDK dialogs.
+ */
 export function Toaster() {
   const toasts = getService(Toasts);
   const items = fromRef(toasts.items);
   const visible = createMemo(() => items().slice(-3));
+  let region: HTMLElement | undefined;
+
+  createEffect(
+    () => visible().length,
+    (count) => {
+      if (!region || typeof region.showPopover !== "function") return;
+      try {
+        if (count > 0) {
+          if (region.matches(":popover-open")) region.hidePopover();
+          region.showPopover();
+        } else if (region.matches(":popover-open")) {
+          region.hidePopover();
+        }
+      } catch {
+        // Ignore browsers without top-layer popover support.
+      }
+    },
+  );
+
   return (
     <Portal mount={document.body}>
-      <section aria-label="Notifications" class="toast-region">
+      <section
+        ref={region}
+        popover="manual"
+        aria-label="Notifications"
+        class="toast-region"
+      >
         <ol class="m-0 flex list-none flex-col gap-2 p-0">
           <For each={visible()}>
             {(item) => (

@@ -35,7 +35,7 @@ export async function checkEmailVerification(
   assert(
     await page.getByRole("button", { name: /Resend code in/ }).isDisabled(),
   );
-  // Desktop and small-screen layouts both expose the same real Rare UI input.
+  // Desktop and small-screen layouts both expose the single UI SDK OTP input and six visual slots.
   for (const viewport of [
     { width: 1440, height: 1000 },
     { width: 320, height: 568 },
@@ -46,21 +46,25 @@ export async function checkEmailVerification(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
-    assert.equal(await input.getByRole("textbox").count(), 6);
+    assert.equal(await input.getByRole("textbox").count(), 1);
+    assert.equal(
+      await input.locator('[data-slot="otp-input-slot"]').count(),
+      6,
+    );
   }
-  const first = input.getByLabel("Digit 1 of 6", { exact: true });
-  assert.equal(await first.getAttribute("autocomplete"), "one-time-code");
-  assert.equal(await first.getAttribute("inputmode"), "numeric");
-  await first.fill(delivered.otp === "000000" ? "111111" : "000000");
+  const codeField = input.getByRole("textbox");
+  assert.equal(await codeField.getAttribute("autocomplete"), "one-time-code");
+  assert.equal(await codeField.getAttribute("inputmode"), "numeric");
+  await codeField.fill(delivered.otp === "000000" ? "111111" : "000000");
   await button.click();
   await page.getByRole("alert").waitFor();
   assert.equal(await input.getAttribute("data-status"), "error");
-  assert.equal(await first.getAttribute("aria-invalid"), "true");
-  await first.focus();
-  await first.press("Backspace");
+  assert.equal(await codeField.getAttribute("aria-invalid"), "true");
+  await codeField.focus();
+  await codeField.press("Backspace");
   assert(await button.isDisabled());
-  // Simulates a browser/OS inserting the complete code into the first field.
-  await first.fill(delivered.otp);
+  // Simulates a browser/OS inserting the complete code into the input.
+  await codeField.fill(delivered.otp);
   assert(!(await button.isDisabled()));
   // Refresh must allow entering an already delivered code without another email.
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
@@ -68,11 +72,11 @@ export async function checkEmailVerification(
   await page
     .getByRole("button", { name: "I already have a code", exact: true })
     .click();
-  await input.getByLabel("Digit 1 of 6", { exact: true }).fill(delivered.otp);
+  await input.getByRole("textbox").fill(delivered.otp);
   await page.waitForFunction(() =>
     [...document.querySelectorAll('[data-slot="otp-input-char"]')].every(
       (character) => {
-        const cell = character.closest('[data-slot="otp-input-cell"]');
+        const cell = character.closest('[data-slot="otp-input-slot"]');
         if (!cell) return false;
         const box = cell.getBoundingClientRect();
         const face = character.getBoundingClientRect();

@@ -10,6 +10,7 @@ import {
   RouterProvider,
   useSearch,
 } from "@tanstack/solid-router";
+import { LiquidTheme } from "./components/LiquidTheme";
 import { Nav } from "./components/Nav";
 import { OfflineNotice } from "./components/OfflineNotice";
 import { Page } from "./components/Page";
@@ -290,6 +291,7 @@ export default function App() {
   return (
     <>
       <SystemTheme />
+      <LiquidTheme />
       <RouterProvider router={router} />
     </>
   );

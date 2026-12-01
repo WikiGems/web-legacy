@@ -1,5 +1,11 @@
 import { omit, Show, type ParentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import {
+  Progress,
+  ProgressIndicator,
+  ProgressTrack,
+} from "@ui-sdk/solid/progress";
+import { Separator as UiSeparator } from "@ui-sdk/solid/separator";
 import { Icon, type IconName } from "../Icon";
 
 /** A decorative spinner; announce loading with a `role="status"` neighbor. */
@@ -81,6 +87,7 @@ export function Alert(
   );
 }
 
+/** Progress bar powered by Vercel UI SDK Progress. */
 export function ProgressBar(props: {
   value: number;
   max?: number;
@@ -88,20 +95,22 @@ export function ProgressBar(props: {
   class?: string;
 }) {
   return (
-    <progress
-      class={["progress progress-primary w-full", props.class]}
+    <Progress
       value={props.value}
       max={props.max ?? 100}
       aria-label={props["aria-label"]}
-    />
+      class={["w-full", props.class]}
+    >
+      <ProgressTrack class="ui-progress-track">
+        <ProgressIndicator class="ui-progress-indicator" />
+      </ProgressTrack>
+    </Progress>
   );
 }
 
+/** Horizontal separator powered by Vercel UI SDK Separator. */
 export function Separator(props: { class?: string }) {
   return (
-    <hr
-      role="separator"
-      class={["h-px w-full border-0 bg-base-300", props.class]}
-    />
+    <UiSeparator class={["h-px w-full border-0 bg-base-300", props.class]} />
   );
 }

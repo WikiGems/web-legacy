@@ -1,14 +1,25 @@
 import { createEffect, omit, Show, type ParentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Field, FieldDescription, FieldLabel } from "@ui-sdk/solid/field";
+import { Input } from "@ui-sdk/solid/input";
+import {
+  Slider as UiSlider,
+  SliderControl,
+  SliderIndicator,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from "@ui-sdk/solid/slider";
+import { Switch as UiSwitch, SwitchThumb } from "@ui-sdk/solid/switch";
 
 type InputProps = Omit<
   JSX.InputHTMLAttributes<HTMLInputElement>,
-  "onChange" | "onInput" | "value" | "children"
+  "onChange" | "onInput" | "value" | "defaultValue" | "children" | "style"
 >;
 
 /**
- * A labelled text input. `onChange` receives the new text on every keystroke.
- * The label wraps the input, so it names the control for assistive technology.
+ * A labelled text input built on Vercel UI SDK Field + Input.
+ * `onChange` receives the new text on every keystroke.
  */
 export function TextField(
   props: InputProps & {
@@ -18,21 +29,32 @@ export function TextField(
     inputClass?: string;
   },
 ) {
-  const rest = omit(props, "label", "value", "onChange", "class", "inputClass");
+  const rest = omit(
+    props,
+    "label",
+    "value",
+    "onChange",
+    "class",
+    "inputClass",
+    "disabled",
+  );
   return (
-    <label class={["flex min-w-0 flex-col gap-1.5", props.class]}>
-      <span class="text-sm font-medium">{props.label}</span>
-      <input
+    <Field
+      class={["flex min-w-0 flex-col gap-1.5", props.class]}
+      disabled={Boolean(props.disabled)}
+    >
+      <FieldLabel class="text-sm font-medium">{props.label}</FieldLabel>
+      <Input
         {...rest}
         class={["input w-full", props.inputClass]}
         value={props.value}
-        onInput={(event) => props.onChange(event.currentTarget.value)}
+        onValueChange={(value) => props.onChange(value)}
       />
-    </label>
+    </Field>
   );
 }
 
-/** A switch with a description. The label wrapper is the touch target. */
+/** A Vercel UI SDK switch with a liquid glass pill track and connected description. */
 export function Switch(
   props: ParentProps<{
     checked: boolean;
@@ -43,28 +65,32 @@ export function Switch(
   }>,
 ) {
   return (
-    <div class="space-y-1">
-      <label
-        class="flex min-h-11 cursor-pointer items-center gap-3"
-        data-testid={props["data-testid"]}
-      >
-        <input
-          type="checkbox"
-          role="switch"
-          class="toggle"
+    <Field class="space-y-1">
+      <div class="flex min-h-11 items-center gap-3">
+        <UiSwitch
+          class="ui-switch"
           checked={props.checked}
-          onChange={(event) => props.onChange(event.currentTarget.checked)}
-        />
-        <span class="text-sm font-medium">{props.label}</span>
-      </label>
+          onCheckedChange={(checked) => props.onChange(checked)}
+        >
+          <SwitchThumb class="ui-switch-thumb" />
+        </UiSwitch>
+        <FieldLabel
+          class="flex min-h-11 flex-1 cursor-pointer items-center text-sm font-medium"
+          data-testid={props["data-testid"]}
+        >
+          {props.label}
+        </FieldLabel>
+      </div>
       <Show when={props.description}>
-        <p class="text-sm text-muted">{props.description}</p>
+        <FieldDescription class="text-sm text-muted">
+          {props.description}
+        </FieldDescription>
       </Show>
-    </div>
+    </Field>
   );
 }
 
-/** A range slider whose value is announced as a number with its unit. */
+/** A Vercel UI SDK range slider whose value is announced with its unit. */
 export function Slider(props: {
   label: string;
   value: number;
@@ -75,39 +101,44 @@ export function Slider(props: {
   disabled?: boolean;
   onChange: (value: number) => void;
 }) {
-  let input: HTMLInputElement | undefined;
-  // Keep the `value` attribute in step with the live value, so markup
-  // inspection and serialization see what the user sees.
+  let thumb: HTMLDivElement | undefined;
+  // Keep the hidden range input's `value` attribute in step with the live value,
+  // so markup inspection and serialization see what the user sees.
   createEffect(
     () => props.value,
     (value) => {
-      input?.setAttribute("value", String(value));
+      thumb?.querySelector("input")?.setAttribute("value", String(value));
     },
   );
   return (
-    <div class="space-y-2">
-      <div class="flex items-center justify-between text-sm">
-        <span class="font-medium" aria-hidden="true">
-          {props.label}
-        </span>
-        <output class="text-muted tabular-nums">
-          {props.value}
-          {props.unit}
-        </output>
-      </div>
-      <input
-        type="range"
-        class="range range-xs w-full"
-        aria-label={props.label}
-        aria-valuetext={`${props.value}${props.unit}`}
+    <Field class="space-y-2" disabled={props.disabled}>
+      <UiSlider
+        class="ui-slider"
+        value={props.value}
         min={props.min}
         max={props.max}
         step={props.step ?? 1}
-        value={props.value}
         disabled={props.disabled}
-        ref={input}
-        onInput={(event) => props.onChange(Number(event.currentTarget.value))}
-      />
-    </div>
+        format={(value) => `${value}${props.unit}`}
+        onValueChange={(value) => {
+          if (typeof value === "number") props.onChange(value);
+        }}
+      >
+        <div class="flex items-center justify-between text-sm">
+          <FieldLabel class="font-medium">{props.label}</FieldLabel>
+          <SliderValue class="text-muted tabular-nums" />
+        </div>
+        <SliderControl class="ui-slider-control">
+          <SliderTrack class="ui-slider-track">
+            <SliderIndicator class="ui-slider-indicator" />
+            <SliderThumb
+              ref={thumb}
+              class="ui-slider-thumb"
+              aria-label={props.label}
+            />
+          </SliderTrack>
+        </SliderControl>
+      </UiSlider>
+    </Field>
   );
 }

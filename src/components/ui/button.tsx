@@ -1,5 +1,6 @@
 import { omit, Show, type ParentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Button as UiButton } from "@ui-sdk/solid/button";
 import { haptic, type HapticFeedback } from "../../lib/haptics";
 
 export type ButtonVariant =
@@ -13,7 +14,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 const variants: Record<ButtonVariant, string> = {
   primary: "btn-primary",
   secondary: "btn-secondary",
-  tertiary: "btn-ghost bg-base-200",
+  tertiary: "btn-soft",
   ghost: "btn-ghost",
   "danger-soft": "btn-error btn-soft",
 };
@@ -30,7 +31,12 @@ export const buttonClass = (
 ) => `btn ${variants[variant]} ${sizes[size]}`.trim();
 
 type ButtonProps = ParentProps<
-  Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+  Omit<
+    JSX.ButtonHTMLAttributes<HTMLButtonElement>,
+    "children" | "type" | "style"
+  > & {
+    type?: "button" | "submit" | "reset";
+    style?: string | JSX.CSSProperties;
     variant?: ButtonVariant;
     size?: ButtonSize;
     /** Haptic pattern played on press; `false` keeps the button silent. */
@@ -40,7 +46,7 @@ type ButtonProps = ParentProps<
   }
 >;
 
-/** A button that taps back. Disabled and pending buttons stay silent. */
+/** A Vercel UI SDK button that taps back. Disabled and pending buttons stay silent. */
 export function Button(props: ButtonProps) {
   const rest = omit(
     props,
@@ -52,11 +58,12 @@ export function Button(props: ButtonProps) {
     "class",
     "onClick",
     "disabled",
+    "type",
     "children",
   );
   return (
-    <button
-      type="button"
+    <UiButton
+      type={props.type ?? "button"}
       {...rest}
       class={[
         buttonClass(props.variant, props.size),
@@ -70,13 +77,18 @@ export function Button(props: ButtonProps) {
         const feedback = props.feedback ?? "selection";
         if (feedback) haptic(feedback);
         const handler = props.onClick;
-        if (typeof handler === "function") handler(event);
+        if (typeof handler === "function")
+          handler(
+            event as Parameters<
+              JSX.EventHandler<HTMLButtonElement, MouseEvent>
+            >[0],
+          );
       }}
     >
       <Show when={props.pending}>
         <span class="loading loading-spinner loading-xs" aria-hidden="true" />
       </Show>
       {props.children}
-    </button>
+    </UiButton>
   );
 }
