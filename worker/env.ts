@@ -10,6 +10,7 @@ export interface Env {
   TRUSTED_ORIGINS?: string;
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
+  DEV_EMAIL_LOG?: string;
   SOLANA_RPC_URL?: string;
   SOLANA_CLUSTER?: string;
   SPONSOR_SECRET_KEY?: string;
