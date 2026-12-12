@@ -143,7 +143,7 @@ bun run dev
 
 This command loads settings from the `wikigems-dev-bundle` Keychain namespace, uses the configured database, applies
 migrations, starts Wrangler on `:8787`, and starts Vite on `:5173` with `/api` proxied to the Worker.
-With the local database URL `http://127.0.0.1:8080`, it also starts a local Turso server on `:8080`.
+With the local database URL `http://127.0.0.1:8080`, it also starts a local Turso server on `:8080` and runs Wrangler with local R2.
 
 Open **[http://localhost:5173](http://localhost:5173)**.
 

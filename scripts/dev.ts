@@ -98,9 +98,22 @@ try {
     if ((await build.exited) !== 0) throw new Error("Frontend build failed.");
   }
 
-  console.log("→ starting Worker on :8787");
+  const localDb = databaseURL === "http://127.0.0.1:8080";
+  console.log(
+    localDb
+      ? "→ starting Worker on :8787 (local R2)"
+      : "→ starting Worker on :8787",
+  );
   start(
-    ["wrangler", "dev", "--port", "8787", "--env-file", "/dev/null"],
+    [
+      "wrangler",
+      "dev",
+      ...(localDb ? ["--local"] : []),
+      "--port",
+      "8787",
+      "--env-file",
+      "/dev/null",
+    ],
     "wrangler",
   );
   await waitFor("http://127.0.0.1:8787/api/health", "Worker");
