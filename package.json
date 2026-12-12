@@ -6,6 +6,8 @@
   "description": "WikiGems — the Wikipedia trading card game. One article, one 1-of-1 card, minted on Solana.",
   "scripts": {
     "dev": "bun --no-env-file scripts/with-env.ts run bun --no-env-file scripts/dev.ts",
+    "dev:local": "bun --no-env-file scripts/dev-local.ts",
+    "dev:local:reset": "bun --no-env-file scripts/dev-local.ts --reset",
     "dev:faucet": "bun --no-env-file scripts/dev-faucet.ts",
     "dev:chain": "bun --no-env-file scripts/local-chain.ts",
     "dev:web": "bun --no-env-file scripts/with-env.ts run vite --port 5173",
