@@ -137,6 +137,31 @@ For manual setup, changing a secret, and where the values live, follow [the envc
 
 ### 3. Start the game
 
+#### Option A: Self-contained local stack (recommended for local web testing)
+
+```sh
+bun run dev:local
+```
+
+This starts everything locally under `.data/` with no Cloudflare login, Resend key, or external Solana validator required:
+
+- **Local LiteSVM Solana RPC** on `:8899` running the real compiled `wikigems_program.so` and `mpl_core.so`, with an initialized program `Config`, funded sponsor, treasury ATA, and persistent state
+- **Local Turso / libSQL** on `:8080` with migrations applied automatically
+- **Local Wrangler Worker** on `:8787` using local R2 storage and printing 6-digit email verification OTP codes directly in the terminal
+- **Vite dev server** on `:5173` proxying `/api` and `/g` to the Worker
+
+Open **[http://localhost:5173](http://localhost:5173)**. Use `localhost`, not `127.0.0.1`, so WebAuthn passkeys bind to the RP ID.
+
+To fund any player's embedded or connected wallet with test USDC while `dev:local` is running:
+
+```sh
+bun run dev:faucet <wallet-address> 25
+```
+
+To wipe local DB, R2, and chain state and start fresh, run `bun run dev:local:reset`.
+
+#### Option B: Configured Keychain / hosted Turso & Devnet
+
 ```sh
 bun run dev
 ```
@@ -145,16 +170,13 @@ This command loads settings from the `wikigems-dev-bundle` Keychain namespace, u
 migrations, starts Wrangler on `:8787`, and starts Vite on `:5173` with `/api` proxied to the Worker.
 With the local database URL `http://127.0.0.1:8080`, it also starts a local Turso server on `:8080` and runs Wrangler with local R2.
 
-Open **[http://localhost:5173](http://localhost:5173)**.
-
-Use `localhost`, not `127.0.0.1`: the default local passkey RP ID is `localhost`.
-
 The game is fully testable without a wallet. The first account is created passkey-first. A virtual
 authenticator works in Chrome DevTools → **WebAuthn**, or via the included Playwright tests.
 
 ### 4. Test purchases and wallet claims
 
-Use `bun run test:market` to run the browser flow with a local RPC fixture.
+Use `bun run dev:local` + `bun run dev:faucet` to test fixed-price USDC listings, purchases, and on-chain Metaplex Core claims interactively in the browser.
+Use `bun run test:market` to run the automated browser flow with a local RPC fixture.
 Use `bun run test:chain:integration` to execute the Worker's purchase and
 claim messages in LiteSVM. See [architecture](docs/architecture.md) for
 the Worker settings and which parts each test covers.
@@ -162,10 +184,13 @@ the Worker settings and which parts each test covers.
 ### Useful commands
 
 ```sh
-bun run dev            # configured Turso (or local server) + Wrangler + Vite
-bun run dev:db         # local Turso only
-bun run dev:worker     # Worker only
-bun run dev:web        # Vite only
+bun run dev:local       # self-contained local Turso + local R2 + LiteSVM Solana + Vite
+bun run dev:local:reset # wipe .data/ local state and start fresh
+bun run dev:faucet <wallet> [dollars] # credit test USDC on the local LiteSVM chain
+bun run dev             # configured Turso (or local server) + Wrangler + Vite
+bun run dev:db          # local Turso only
+bun run dev:worker      # Worker only
+bun run dev:web         # Vite only
 bun run db:migrate     # load Keychain settings and apply migrations
 bun run db:generate    # emit a fresh Better Auth schema migration for review
 bun run secrets:import # copy existing .env settings into Keychain, leaving the file alone
