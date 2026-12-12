@@ -38,7 +38,7 @@ export function WalletAccess(props: {
 
   return (
     <section
-      class="space-y-3 rounded-xl bg-base-200 p-4"
+      class="space-y-3 rounded-xl bg-surface p-4"
       aria-label="Wallet access"
       ref={panel}
       tabindex="-1"

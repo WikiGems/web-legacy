@@ -15,7 +15,7 @@ import { useSession } from "../lib/session";
 import { haptic } from "../lib/haptics";
 import { Avatar } from "./Avatar";
 import { Icon, type IconName } from "./Icon";
-import { LiquidGlass } from "./LiquidGlass";
+import { LiquidGlass } from "./ui/liquid-glass";
 
 const destinations = [
   {
@@ -184,7 +184,7 @@ function SidebarTooltip(props: {
   children: (triggerProps: Record<string, unknown>) => JSX.Element;
 }) {
   return (
-    <div class={["nav-tip flex", props.class]}>
+    <div class={["nav-tip", props.class]}>
       <Tooltip delay={200} type="description">
         <TooltipTrigger
           render={(triggerProps) =>

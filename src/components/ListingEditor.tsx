@@ -133,7 +133,7 @@ export function ListingEditor(props: {
 
   return (
     <form
-      class="space-y-3 rounded-xl bg-base-200 p-4"
+      class="space-y-3 rounded-xl bg-surface p-4"
       aria-label="Card price"
       onSubmit={submit}
     >

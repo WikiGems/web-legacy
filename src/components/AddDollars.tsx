@@ -63,7 +63,7 @@ export function AddDollars(props: { address: string }) {
         </CardDescription>
       </CardHeader>
       <CardContent class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-base-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-4">
           <div class="min-w-0">
             <p class="text-sm text-muted">Dollar balance</p>
             <p
@@ -99,7 +99,7 @@ export function AddDollars(props: { address: string }) {
           />
           <div class="min-w-0 space-y-2">
             <p class="text-sm font-medium">Deposit address</p>
-            <code class="block rounded-xl bg-base-200 p-3 text-sm break-all">
+            <code class="block rounded-xl bg-surface p-3 text-sm break-all">
               {props.address}
             </code>
             <Button size="sm" variant="secondary" onClick={() => void copy()}>

@@ -8,10 +8,7 @@ type DivProps = ParentProps<
 export function Card(props: DivProps) {
   const rest = omit(props, "class", "children");
   return (
-    <div
-      {...rest}
-      class={["card card-border glass-card min-w-0 bg-base-100", props.class]}
-    >
+    <div {...rest} class={["ui-card min-w-0", props.class]}>
       {props.children}
     </div>
   );

@@ -4,10 +4,10 @@ import type { Card as ArticleCard } from "@wikigems/domain/domain";
 import { haptic, type HapticFeedback } from "../lib/haptics";
 import { CardArtwork } from "./GameCard";
 import { Icon } from "./Icon";
-import { LiquidAction } from "./LiquidAction";
+import { LiquidAction } from "./ui/liquid-glass";
 import { MoneyAmount } from "./MoneyAmount";
 import { RarityBadge } from "./RarityBadge";
-import { Button } from "./ui/button";
+import { Button, buttonClass } from "./ui/button";
 import { Card, CardContent, CardFooter, CardTitle } from "./ui/card";
 import { Separator } from "./ui/feedback";
 
@@ -44,7 +44,7 @@ export function ListingCard(props: {
         <Link
           to="/auctions/$auctionId"
           params={{ auctionId: auctionId() }}
-          class="btn btn-ghost listing-action-button"
+          class={[buttonClass("ghost"), "listing-action-button"].join(" ")}
           onClick={() => haptic(props.feedback ?? "buy")}
         >
           {action()}

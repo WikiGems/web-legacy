@@ -48,7 +48,7 @@ export default function Landing() {
         <div class="flex items-center gap-3">
           <Link
             to="/login"
-            class="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium text-muted hover:text-base-content"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium text-muted hover:text-foreground"
           >
             Sign in
           </Link>
@@ -65,7 +65,7 @@ export default function Landing() {
       <main class="mx-auto max-w-7xl space-y-20 px-4 pt-12 pb-16 sm:px-6 sm:pt-20 lg:px-10">
         <section class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div class="space-y-7">
-            <Chip tone="accent" class="badge-md">
+            <Chip tone="accent" size="md">
               <Icon name="spark" size={14} />
               A small collection. A whole world.
             </Chip>
@@ -120,7 +120,7 @@ export default function Landing() {
               {(step) => (
                 <Card>
                   <CardHeader>
-                    <span class="mb-3 flex size-11 items-center justify-center rounded-xl bg-base-200">
+                    <span class="mb-3 flex size-11 items-center justify-center rounded-xl bg-surface">
                       <Icon name={step.icon} size={22} />
                     </span>
                     <CardTitle>{step.title}</CardTitle>

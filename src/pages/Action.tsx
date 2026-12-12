@@ -91,7 +91,7 @@ export default function Action() {
         </Card>
         <Card>
           <CardHeader>
-            <span class="mb-3 flex size-12 items-center justify-center rounded-2xl bg-base-200">
+            <span class="mb-3 flex size-12 items-center justify-center rounded-2xl bg-surface">
               <Icon name="trophy" size={25} />
             </span>
             <CardTitle>A small habit of discovery.</CardTitle>

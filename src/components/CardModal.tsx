@@ -12,7 +12,7 @@ import { Icon } from "./Icon";
 import { ListingEditor } from "./ListingEditor";
 import { Button } from "./ui/button";
 import { Chip, Separator } from "./ui/feedback";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 export function CardModal(props: {
   card: Card;
@@ -145,7 +145,7 @@ export function CardModal(props: {
         </div>
       </Show>
       <Show when={props.card.status === "minted"}>
-        <div class="space-y-3 rounded-xl bg-base-200 p-4">
+        <div class="space-y-3 rounded-xl bg-surface p-4">
           <Chip tone="success">In a wallet</Chip>
           <details>
             <summary class="cursor-pointer text-sm font-medium">

@@ -2,7 +2,7 @@ import { createUniqueId, type ParentProps } from "solid-js";
 import { PreviewChip } from "./Page";
 import { Button } from "./ui/button";
 import { TextField } from "./ui/form";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 export function AuctionAmountField(props: {
   label: string;

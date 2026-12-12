@@ -1,18 +1,24 @@
 import { createEffect, createMemo, For, onSettled, Show } from "solid-js";
 import { Portal } from "@solidjs/web";
-import { Effect } from "effect";
-import { fromRef, getService } from "../../runtime";
-import { Toasts, type ToastItem } from "../../services/toasts";
 import { Icon, type IconName } from "../Icon";
+import { buttonClass } from "./button";
 
-const tones: Record<ToastItem["tone"], IconName> = {
+export interface ToastEntry {
+  id: number;
+  title: string;
+  description?: string;
+  tone: "success" | "error" | "info";
+  duration: number;
+}
+
+const tones: Record<ToastEntry["tone"], IconName> = {
   success: "check",
   error: "warning",
   info: "info",
 };
 
 function ToastCard(props: {
-  item: ToastItem;
+  item: ToastEntry;
   front: boolean;
   onDismiss: () => void;
 }) {
@@ -40,13 +46,13 @@ function ToastCard(props: {
       data-slot="toast"
       data-type={props.item.tone}
       data-front={props.front ? "true" : "false"}
-      class="toast-card pointer-events-auto flex items-start gap-3 rounded-2xl border border-base-300 bg-base-100 p-2.5 pr-1 shadow-lg"
+      class="toast-card pointer-events-auto flex items-start gap-3 rounded-2xl p-2.5 pr-1"
       onPointerEnter={pause}
       onPointerLeave={start}
       onFocusIn={pause}
       onFocusOut={start}
     >
-      <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-base-content text-base-100">
+      <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
         <Icon name={tones[props.item.tone]} size={18} />
       </span>
       <div
@@ -63,7 +69,10 @@ function ToastCard(props: {
       <button
         type="button"
         aria-label="Dismiss"
-        class="btn btn-ghost btn-circle min-h-11 min-w-11 shrink-0"
+        class={[
+          buttonClass("ghost"),
+          "ui-btn-circle min-h-11 min-w-11 shrink-0",
+        ]}
         onClick={props.onDismiss}
       >
         <Icon name="close" size={16} />
@@ -77,10 +86,11 @@ function ToastCard(props: {
  * Uses `popover="manual"` so notifications stay in the top layer above open
  * Vercel UI SDK dialogs.
  */
-export function Toaster() {
-  const toasts = getService(Toasts);
-  const items = fromRef(toasts.items);
-  const visible = createMemo(() => items().slice(-3));
+export function Toaster(props: {
+  items: readonly ToastEntry[];
+  onDismiss: (id: number) => void;
+}) {
+  const visible = createMemo(() => props.items.slice(-3));
   let region: HTMLElement | undefined;
 
   createEffect(
@@ -113,8 +123,8 @@ export function Toaster() {
             {(item) => (
               <ToastCard
                 item={item}
-                front={items().at(-1) === item}
-                onDismiss={() => Effect.runSync(toasts.dismiss(item.id))}
+                front={props.items.at(-1) === item}
+                onDismiss={() => props.onDismiss(item.id)}
               />
             )}
           </For>

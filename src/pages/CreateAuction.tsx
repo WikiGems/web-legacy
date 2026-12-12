@@ -4,7 +4,7 @@ import type { Card as ArticleCard } from "@wikigems/domain/domain";
 import { AuctionAmountField, AuctionReview } from "../components/AuctionUi";
 import { CardArtwork } from "../components/GameCard";
 import { Icon } from "../components/Icon";
-import { LiquidAction } from "../components/LiquidAction";
+import { LiquidAction } from "../components/ui/liquid-glass";
 import {
   Page,
   PageHeader,
@@ -12,7 +12,7 @@ import {
   PreviewNotice,
 } from "../components/Page";
 import { RarityBadge } from "../components/RarityBadge";
-import { Button } from "../components/ui/button";
+import { Button, buttonClass } from "../components/ui/button";
 import {
   Card,
   CardContent,
@@ -21,6 +21,7 @@ import {
   CardTitle,
 } from "../components/ui/card";
 import { Separator } from "../components/ui/feedback";
+import { SelectField } from "../components/ui/form";
 import {
   auctionCards,
   formatAuctionAmount,
@@ -83,7 +84,7 @@ export default function CreateAuction() {
         <Page>
           <Link
             to="/sell"
-            class="inline-flex items-center gap-2 text-sm text-muted hover:text-base-content"
+            class="inline-flex items-center gap-2 text-sm text-muted hover:text-foreground"
           >
             <Icon name="arrow-right" class="rotate-180" size={16} /> Back to
             your storefront
@@ -105,23 +106,16 @@ export default function CreateAuction() {
               </CardHeader>
               <CardContent>
                 <form onSubmit={reviewAuction} novalidate class="space-y-6">
-                  <div class="flex flex-col gap-1.5">
-                    <label for="auction-card" class="text-sm font-medium">
-                      Sample card
-                    </label>
-                    <select
-                      id="auction-card"
-                      class="select w-full"
-                      value={cardId()}
-                      onChange={(event) => setCardId(event.currentTarget.value)}
-                    >
-                      <For each={auctionCards}>
-                        {(option) => (
-                          <option value={option.id}>{option.title}</option>
-                        )}
-                      </For>
-                    </select>
-                  </div>
+                  <SelectField
+                    id="auction-card"
+                    label="Sample card"
+                    value={cardId()}
+                    options={auctionCards.map((option) => ({
+                      value: option.id,
+                      label: option.title,
+                    }))}
+                    onChange={setCardId}
+                  />
                   <AuctionAmountField
                     label="Starting bid"
                     value={startingBid()}
@@ -190,7 +184,10 @@ export default function CreateAuction() {
                       href={card().articleUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn btn-ghost listing-action-button"
+                      class={[
+                        buttonClass("ghost"),
+                        "listing-action-button",
+                      ].join(" ")}
                     >
                       Read article <Icon name="external" size={15} />
                     </a>
@@ -239,7 +236,7 @@ export default function CreateAuction() {
                 submitLabel="Publish auction"
                 onClose={() => setReview(null)}
               >
-                <dl class="space-y-4 rounded-2xl bg-base-200 p-4 text-sm">
+                <dl class="space-y-4 rounded-2xl bg-surface p-4 text-sm">
                   <div>
                     <dt class="text-muted">Card</dt>
                     <dd class="mt-1 font-semibold">{draft().card.title}</dd>

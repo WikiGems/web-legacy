@@ -289,10 +289,9 @@ declare module "@tanstack/solid-router" {
 
 export default function App() {
   return (
-    <>
+    <LiquidTheme>
       <SystemTheme />
-      <LiquidTheme />
       <RouterProvider router={router} />
-    </>
+    </LiquidTheme>
   );
 }

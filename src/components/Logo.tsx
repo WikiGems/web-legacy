@@ -9,7 +9,7 @@ export function Logo(props: { compact?: boolean }) {
       aria-label="WikiGems home"
       class="inline-flex shrink-0 items-center gap-2.5 font-semibold tracking-tight"
     >
-      <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-content">
+      <span class="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
         <Icon name="gem" size={22} />
       </span>
       <Show when={!props.compact}>

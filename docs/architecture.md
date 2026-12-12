@@ -6,7 +6,7 @@ the repository root.
 
 | Location                            | Responsibility                                                                   |
 | ----------------------------------- | -------------------------------------------------------------------------------- |
-| `src/`                              | Solid 2 frontend (Effect services, TanStack Solid Router, DaisyUI)               |
+| `src/`                              | Solid 2 frontend (Effect services, TanStack Solid Router, Tailwind 4 + UI SDK)   |
 | `worker/`, `shared/`, `migrations/` | Existing API, game contracts, and database migrations                            |
 | `apps/server/`                      | New TypeScript / Effect v4 server and service composition                        |
 | `packages/contracts/`               | New server contracts; independent of legacy UI and worker                        |

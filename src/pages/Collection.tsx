@@ -135,7 +135,7 @@ function CollectionCards(props: {
       <Show
         when={visible().length}
         fallback={
-          <div class="space-y-3 rounded-2xl border border-dashed border-base-300 px-6 py-12 text-center">
+          <div class="space-y-3 rounded-2xl border border-dashed border-border px-6 py-12 text-center">
             <p class="text-sm text-muted">
               {props.cards().length
                 ? "No cards match these filters."

@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer class="border-t border-base-300">
+    <footer class="border-t border-border">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6 lg:px-10">
         <div class="space-y-3">
           <Logo />
@@ -13,14 +13,14 @@ export function Footer() {
           </p>
         </div>
         <div class="flex flex-wrap gap-5 text-sm text-muted">
-          <Link to="/play" class="hover:text-base-content">
+          <Link to="/play" class="hover:text-foreground">
             Discover
           </Link>
           <a
             href="https://www.wikipedia.org/"
             target="_blank"
             rel="noreferrer"
-            class="hover:text-base-content"
+            class="hover:text-foreground"
           >
             Wikipedia ↗
           </a>
@@ -28,7 +28,7 @@ export function Footer() {
             href="https://creativecommons.org/licenses/by-sa/4.0/"
             target="_blank"
             rel="noreferrer"
-            class="hover:text-base-content"
+            class="hover:text-foreground"
           >
             CC BY-SA 4.0
           </a>
