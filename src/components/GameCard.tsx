@@ -15,7 +15,7 @@ export function CardArtwork(
   return (
     <div
       class={[
-        "relative isolate flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-base-200",
+        "relative isolate flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-surface",
         props.class,
       ]}
     >
@@ -103,7 +103,7 @@ export function CardBack(props: { class?: string; label?: string }) {
     <Card
       aria-hidden="true"
       class={[
-        "flex aspect-[3/4] items-center justify-center bg-base-200",
+        "flex aspect-[3/4] items-center justify-center bg-surface",
         props.class,
       ]}
     >

@@ -1,4 +1,11 @@
-import { createEffect, omit, Show, type ParentProps } from "solid-js";
+import {
+  createEffect,
+  createUniqueId,
+  For,
+  omit,
+  Show,
+  type ParentProps,
+} from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Field, FieldDescription, FieldLabel } from "@ui-sdk/solid/field";
 import { Input } from "@ui-sdk/solid/input";
@@ -46,11 +53,48 @@ export function TextField(
       <FieldLabel class="text-sm font-medium">{props.label}</FieldLabel>
       <Input
         {...rest}
-        class={["input w-full", props.inputClass]}
+        class={["ui-input w-full", props.inputClass]}
         value={props.value}
         onValueChange={(value) => props.onChange(value)}
       />
     </Field>
+  );
+}
+
+export interface SelectOption<Value extends string = string> {
+  value: Value;
+  label: string;
+}
+
+/** A labelled native select field matching the Liquid Glass input surface. */
+export function SelectField<Value extends string>(props: {
+  id?: string;
+  label: string;
+  value: Value;
+  options: readonly SelectOption<Value>[];
+  onChange: (value: Value) => void;
+  disabled?: boolean;
+  class?: string;
+}) {
+  const fallbackId = createUniqueId();
+  const id = () => props.id ?? fallbackId;
+  return (
+    <div class={["flex min-w-0 flex-col gap-1.5", props.class]}>
+      <label for={id()} class="text-sm font-medium">
+        {props.label}
+      </label>
+      <select
+        id={id()}
+        class="ui-select w-full"
+        value={props.value}
+        disabled={props.disabled}
+        onChange={(event) => props.onChange(event.currentTarget.value as Value)}
+      >
+        <For each={props.options}>
+          {(option) => <option value={option.value}>{option.label}</option>}
+        </For>
+      </select>
+    </div>
   );
 }
 

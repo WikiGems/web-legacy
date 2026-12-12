@@ -7,7 +7,7 @@ import { GameCard } from "./GameCard";
 import { Icon } from "./Icon";
 import { Button } from "./ui/button";
 import { Spinner } from "./ui/feedback";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 export function TradeOfferModal(props: {
   target: Card;
@@ -64,7 +64,7 @@ export function TradeOfferModal(props: {
           <Icon name="close" />
         </Button>
       </div>
-      <div class="rounded-xl bg-base-200 p-4">
+      <div class="rounded-xl bg-surface p-4">
         <p class="text-xs text-muted">You want</p>
         <h3 class="mt-1 font-semibold">{props.target.title}</h3>
         <p class="mt-1 text-xs text-muted">
@@ -74,7 +74,7 @@ export function TradeOfferModal(props: {
       <Show
         when={choices().length}
         fallback={
-          <p class="rounded-xl bg-base-200 p-6 text-sm text-muted">
+          <p class="rounded-xl bg-surface p-6 text-sm text-muted">
             Open a pack before proposing a trade.
           </p>
         }
@@ -94,7 +94,7 @@ export function TradeOfferModal(props: {
                   "h-auto w-full min-w-0 rounded-2xl p-1 text-left whitespace-normal",
                   selectedId() === card.id
                     ? "ring-2 ring-primary"
-                    : "ring-1 ring-base-300",
+                    : "ring-1 ring-border",
                 ]}
               >
                 <GameCard card={card} size="xs" />

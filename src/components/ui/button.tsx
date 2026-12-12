@@ -2,33 +2,36 @@ import { omit, Show, type ParentProps } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button as UiButton } from "@ui-sdk/solid/button";
 import { haptic, type HapticFeedback } from "../../lib/haptics";
+import { Spinner } from "./feedback";
 
 export type ButtonVariant =
   | "primary"
   | "secondary"
   | "tertiary"
   | "ghost"
-  | "danger-soft";
+  | "danger-soft"
+  | "success-soft";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "btn-primary",
-  secondary: "btn-secondary",
-  tertiary: "btn-soft",
-  ghost: "btn-ghost",
-  "danger-soft": "btn-error btn-soft",
+  primary: "ui-btn-primary",
+  secondary: "ui-btn-secondary",
+  tertiary: "ui-btn-tertiary",
+  ghost: "ui-btn-ghost",
+  "danger-soft": "ui-btn-danger-soft",
+  "success-soft": "ui-btn-success-soft",
 };
 const sizes: Record<ButtonSize, string> = {
-  sm: "btn-sm",
+  sm: "ui-btn-sm",
   md: "",
-  lg: "btn-lg",
+  lg: "ui-btn-lg",
 };
 
-/** DaisyUI button classes, for links and anchors that should look like buttons. */
+/** Button classes, for links and anchors that should look like buttons. */
 export const buttonClass = (
   variant: ButtonVariant = "primary",
   size: ButtonSize = "md",
-) => `btn ${variants[variant]} ${sizes[size]}`.trim();
+) => `ui-btn ${variants[variant]} ${sizes[size]}`.trim();
 
 type ButtonProps = ParentProps<
   Omit<
@@ -67,7 +70,7 @@ export function Button(props: ButtonProps) {
       {...rest}
       class={[
         buttonClass(props.variant, props.size),
-        { "btn-square": props.iconOnly },
+        { "ui-btn-square": props.iconOnly },
         props.class,
       ]}
       disabled={props.disabled || props.pending}
@@ -86,7 +89,7 @@ export function Button(props: ButtonProps) {
       }}
     >
       <Show when={props.pending}>
-        <span class="loading loading-spinner loading-xs" aria-hidden="true" />
+        <Spinner size="xs" />
       </Show>
       {props.children}
     </UiButton>

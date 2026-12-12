@@ -3,7 +3,7 @@ import type { Effect } from "effect";
 import { Link } from "@tanstack/solid-router";
 import { AddDollars } from "../components/AddDollars";
 import { Page } from "../components/Page";
-import { WebDialog } from "../components/WebDialog";
+import { WebDialog } from "../components/ui/dialog";
 import { Button, buttonClass } from "../components/ui/button";
 import {
   Card,
@@ -334,7 +334,7 @@ function WalletSettings() {
           >
             <code
               aria-label="Private key"
-              class="block rounded-xl bg-base-200 p-4 text-sm break-all"
+              class="block rounded-xl bg-surface p-4 text-sm break-all"
             >
               {secret()}
             </code>

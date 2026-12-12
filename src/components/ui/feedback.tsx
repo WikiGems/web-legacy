@@ -13,35 +13,24 @@ export function Spinner(props: { size?: "xs" | "sm" | "md"; class?: string }) {
   return (
     <span
       aria-hidden="true"
-      class={[
-        "loading loading-spinner",
-        `loading-${props.size ?? "sm"}`,
-        props.class,
-      ]}
+      class={["ui-spinner", `ui-spinner-${props.size ?? "sm"}`, props.class]}
     />
   );
 }
 
 type Tone = "default" | "accent" | "success" | "warning";
-const chipTone: Record<Tone, string> = {
-  default: "",
-  accent: "badge-primary",
-  success: "badge-success",
-  warning: "badge-warning",
-};
+type ChipSize = "sm" | "md";
+
 export function Chip(
-  props: ParentProps<{ tone?: Tone; class?: string }> &
+  props: ParentProps<{ tone?: Tone; size?: ChipSize; class?: string }> &
     Omit<JSX.HTMLAttributes<HTMLSpanElement>, "children" | "class">,
 ) {
-  const rest = omit(props, "tone", "class", "children");
+  const rest = omit(props, "tone", "size", "class", "children");
   return (
     <span
       {...rest}
-      class={[
-        "badge badge-soft badge-sm gap-1 whitespace-nowrap",
-        chipTone[props.tone ?? "default"],
-        props.class,
-      ]}
+      data-tone={props.tone ?? "default"}
+      class={["ui-chip", `ui-chip-${props.size ?? "sm"}`, props.class]}
     >
       {props.children}
     </span>
@@ -67,15 +56,15 @@ export function Alert(
   return (
     <div
       {...rest}
-      class={[
-        "alert alert-soft items-start text-left",
-        { "alert-warning": props.status === "warning" },
-        { "alert-error": props.status === "danger" },
-        props.class,
-      ]}
+      data-status={props.status ?? "default"}
+      class={["ui-alert", props.class]}
     >
       <Show when={props.indicator}>
-        <Icon name={alertIcon[props.status ?? "default"]!} size={18} />
+        <Icon
+          name={alertIcon[props.status ?? "default"]!}
+          size={18}
+          class="mt-0.5 shrink-0"
+        />
       </Show>
       <div class="min-w-0 space-y-1">
         <Show when={props.title}>
@@ -111,6 +100,6 @@ export function ProgressBar(props: {
 /** Horizontal separator powered by Vercel UI SDK Separator. */
 export function Separator(props: { class?: string }) {
   return (
-    <UiSeparator class={["h-px w-full border-0 bg-base-300", props.class]} />
+    <UiSeparator class={["h-px w-full border-0 bg-border", props.class]} />
   );
 }

@@ -9,7 +9,7 @@ import { WalletError } from "../lib/wallet/error";
 import { Icon } from "./Icon";
 import { Button, buttonClass } from "./ui/button";
 import { Alert, Spinner } from "./ui/feedback";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 type Step = "idle" | "connecting" | "signing" | "linking";
 
@@ -80,7 +80,7 @@ export function WalletConnections(props: {
       <Show
         when={options.length}
         fallback={
-          <div class="space-y-4 rounded-2xl bg-base-200 px-5 py-8 text-center">
+          <div class="space-y-4 rounded-2xl bg-surface px-5 py-8 text-center">
             <Icon name="wallet" size={32} class="mx-auto text-muted" />
             <h3 class="font-semibold">No wallet found.</h3>
             <p class="text-sm text-muted">

@@ -14,7 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 const hidden = (kind: string) =>
   ["unavailable", "installed", "accepted"].includes(kind);
@@ -81,7 +81,7 @@ export function PwaInstallOffer() {
     <Show when={!install().dismissed && !hidden(install().availability.kind)}>
       <aside
         aria-label="Install WikiGems"
-        class="border-b border-base-300 bg-base-200"
+        class="border-b border-border bg-surface"
       >
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
           <div class="flex min-w-0 items-center gap-3">

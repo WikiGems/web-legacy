@@ -144,7 +144,7 @@ export default function Play() {
               when={term()}
               fallback={
                 <div class="mx-auto max-w-md space-y-3 py-12 text-center sm:py-20">
-                  <span class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-base-200">
+                  <span class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-surface">
                     <Icon name="globe" size={28} />
                   </span>
                   <h2 class="text-lg font-semibold">

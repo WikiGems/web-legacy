@@ -20,7 +20,7 @@ import { runUi } from "../runtime";
 import { PaymentRefund } from "./PaymentRefund";
 import { CardArtwork } from "./GameCard";
 import { WalletAccess } from "./WalletAccess";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 import { Button, buttonClass } from "./ui/button";
 import { Alert } from "./ui/feedback";
 
@@ -148,7 +148,7 @@ export function PurchaseDialog(props: {
         </p>
       </div>
       <CardArtwork card={listing().card} class="h-48 w-full" />
-      <div class="flex items-center justify-between gap-3 rounded-xl bg-base-200 p-4">
+      <div class="flex items-center justify-between gap-3 rounded-xl bg-surface p-4">
         <span>Total</span>
         <strong class="tabular-nums">{price()}</strong>
       </div>

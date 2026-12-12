@@ -3,7 +3,7 @@ import type { Card } from "@wikigems/domain/domain";
 import { CardBack, GameCard } from "./GameCard";
 import { Icon } from "./Icon";
 import { Button } from "./ui/button";
-import { WebDialog } from "./WebDialog";
+import { WebDialog } from "./ui/dialog";
 
 export function PackOpening(props: {
   cards: Card[];

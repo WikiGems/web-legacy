@@ -14,9 +14,9 @@ const portableRoots = [
 ];
 const browserGlobals =
   /\b(window|document|navigator|localStorage|sessionStorage|indexedDB|HTMLElement|HTMLCanvasElement|PublicKeyCredential)\b/;
-// The web app is Solid; React, its UI kits and its query layer must not return.
+// The web app is Solid on Tailwind 4 + UI SDK; React, DaisyUI and obsolete UI kits must not return.
 const obsoleteFrameworks =
-  /^(react|react-dom|react\/.*|react-dom\/.*|@heroui\/.*|@tanstack\/react-.*|lucide-react|sonner|@stylexjs\/.*)$/;
+  /^(react|react-dom|react\/.*|react-dom\/.*|@heroui\/.*|@tanstack\/react-.*|lucide-react|sonner|@stylexjs\/.*|daisyui|daisyui\/.*)$/;
 const errors: string[] = [];
 const isWithin = (path: string, directory: string) =>
   path.startsWith(resolve(root, directory) + sep);
@@ -35,6 +35,22 @@ for (const directory of [...portableRoots, "src"]) {
         errors.push(
           `${relative}: obsolete framework import ${dependency.path}`,
         );
+      if (isWithin(resolve(root, relative), "src/components/ui")) {
+        if (dependency.path === "effect")
+          errors.push(
+            `${relative}: UI primitive must stay runtime-agnostic (imports effect)`,
+          );
+        if (dependency.path.startsWith(".")) {
+          const target = resolve(root, dirname(relative), dependency.path);
+          if (
+            isWithin(target, "src/runtime") ||
+            isWithin(target, "src/services")
+          )
+            errors.push(
+              `${relative}: UI primitive must stay runtime-agnostic (${dependency.path})`,
+            );
+        }
+      }
       if (dependency.path.startsWith(".")) {
         const target = resolve(root, dirname(relative), dependency.path);
         const allowedRoots =

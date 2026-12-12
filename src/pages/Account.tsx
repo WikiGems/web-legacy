@@ -240,7 +240,7 @@ function AccountList(props: {
 }) {
   return (
     <>
-      <ul class="divide-y divide-base-300" data-testid="account-list">
+      <ul class="divide-y divide-border" data-testid="account-list">
         <For each={props.accounts}>
           {(account) => (
             <li class="flex flex-wrap items-center gap-3 py-4 first:pt-0">

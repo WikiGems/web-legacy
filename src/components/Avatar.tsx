@@ -16,11 +16,11 @@ export function Avatar(props: {
   return (
     <div
       aria-hidden="true"
-      class={["avatar avatar-placeholder shrink-0", { "size-20": props.large }]}
+      class={["ui-avatar inline-flex shrink-0", { "size-20": props.large }]}
     >
       <div
         class={[
-          "overflow-hidden rounded-full bg-primary text-primary-content",
+          "flex items-center justify-center overflow-hidden rounded-full bg-primary text-primary-foreground",
           props.large ? "size-20 text-2xl" : "size-8 text-xs",
         ]}
       >

@@ -98,7 +98,7 @@ export function DuelGame(props: {
     <Card class="mx-auto w-full max-w-2xl">
       <Show when={phase() === "intro"}>
         <CardContent class="space-y-5 py-8 text-center">
-          <span class="mx-auto flex size-16 items-center justify-center rounded-2xl bg-base-200">
+          <span class="mx-auto flex size-16 items-center justify-center rounded-2xl bg-surface">
             <Icon name="duel" size={32} />
           </span>
           <h2 class="text-2xl font-semibold">Meet The Librarian.</h2>
@@ -150,17 +150,17 @@ export function DuelGame(props: {
                 {(option) => (
                   <Button
                     data-testid="duel-option"
-                    variant={selected() === option ? "primary" : "secondary"}
+                    variant={
+                      answered() && option === round().correct.title
+                        ? "success-soft"
+                        : selected() === option
+                          ? "primary"
+                          : "secondary"
+                    }
                     disabled={answered()}
                     feedback={false}
                     onClick={() => answer(option, round())}
-                    class={[
-                      "h-auto min-h-12 justify-between py-3 text-left whitespace-normal",
-                      {
-                        "btn-success btn-soft":
-                          answered() && option === round().correct.title,
-                      },
-                    ]}
+                    class="h-auto min-h-12 justify-between py-3 text-left whitespace-normal"
                   >
                     {option}
                     <Show when={answered() && option === round().correct.title}>

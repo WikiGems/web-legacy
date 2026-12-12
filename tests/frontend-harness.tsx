@@ -105,9 +105,8 @@ function Harness() {
   const [result, setResult] = createSignal("");
   const close = () => setDialog(null);
   return (
-    <>
+    <LiquidTheme>
       <SystemTheme />
-      <LiquidTheme />
       <ToastHost />
       <Button onClick={() => setDialog("card")}>Open card</Button>
       <Button onClick={() => setDialog("pack")}>Open pack</Button>
@@ -157,7 +156,7 @@ function Harness() {
       />
       <MoneyPreview />
       <ToastPreview />
-    </>
+    </LiquidTheme>
   );
 }
 

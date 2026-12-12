@@ -103,14 +103,14 @@ export function AuthPage() {
         <Logo />
         <Link
           to={isAdding() ? "/account" : "/"}
-          class="text-sm text-muted hover:text-base-content"
+          class="text-sm text-muted hover:text-foreground"
         >
           {isAdding() ? "Back to account" : "Back to home"}
         </Link>
       </div>
       <div class="grid flex-1 items-center gap-12 py-12 lg:grid-cols-2 lg:gap-24">
         <section class="hidden space-y-7 lg:block">
-          <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-base-200">
+          <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-surface">
             <Icon name="globe" size={30} />
           </span>
           <h2 class="max-w-lg text-5xl leading-tight font-semibold tracking-tight">
@@ -219,8 +219,8 @@ export function AuthPage() {
                       where you left off.
                     </p>
                   </div>
-                  <div class="flex justify-center rounded-2xl bg-base-200 py-8">
-                    <span class="flex size-16 items-center justify-center rounded-full bg-base-100">
+                  <div class="flex justify-center rounded-2xl bg-surface py-8">
+                    <span class="flex size-16 items-center justify-center rounded-full bg-background">
                       <Icon name="shield" size={32} />
                     </span>
                   </div>

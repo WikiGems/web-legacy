@@ -161,7 +161,7 @@ export function ClaimEditor(props: {
 
   return (
     <section
-      class="space-y-4 rounded-xl bg-base-200 p-4"
+      class="space-y-4 rounded-xl bg-surface p-4"
       aria-label="Move card to a wallet"
       ref={panel}
       tabindex="-1"
