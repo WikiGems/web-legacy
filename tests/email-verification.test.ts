@@ -216,6 +216,18 @@ test("Resend requests use the configured sender and keep errors generic", async 
   );
   await expect(
     sendVerificationCode(
+      { DEV_EMAIL_LOG: "1", BETTER_AUTH_URL: "https://wikigems.example" },
+      message,
+    ),
+  ).rejects.toThrow("not available yet");
+  await expect(
+    sendVerificationCode(
+      { DEV_EMAIL_LOG: "1", BETTER_AUTH_URL: "http://localhost:5173" },
+      message,
+    ),
+  ).resolves.toBeUndefined();
+  await expect(
+    sendVerificationCode(
       env,
       message,
       Object.assign(
