@@ -1,5 +1,5 @@
 [workspace]
-members = ["programs/wikigems"]
+members = ["programs/wikigems", "apps/demo-server"]
 resolver = "2"
 
 [workspace.package]
