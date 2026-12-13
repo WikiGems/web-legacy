@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   formatAuctionAmount,
   parseAuctionAmount,
-} from "../src/lib/auction-preview";
+} from "../apps/web/src/lib/auction-preview";
 
 describe("auction preview amounts", () => {
   test("keeps six-decimal amounts and bid increments exact", () => {

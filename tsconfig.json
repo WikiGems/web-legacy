@@ -18,11 +18,11 @@
     "noUnusedParameters": true
   },
   "include": [
-    "src",
+    "apps/web/src",
     "worker",
     "packages/domain",
     "scripts",
     "tests",
-    "vite.config.ts"
+    "apps/web/vite.config.ts"
   ]
 }

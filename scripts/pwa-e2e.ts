@@ -6,7 +6,7 @@ import { chromium, type Page } from "playwright-core";
 
 const root = resolve("dist/client");
 const headers = new Headers();
-for (const line of (await Bun.file("public/_headers").text())
+for (const line of (await Bun.file("apps/web/public/_headers").text())
   .split("\n\n")[0]
   ?.split("\n")
   .slice(1) ?? []) {

@@ -7,15 +7,15 @@ import {
   decodeBase64Url,
   encodeBase64Url,
 } from "@wikigems/domain/wallet-vault";
-import { createWalletCore } from "../src/lib/wallet/core";
+import { createWalletCore } from "../apps/web/src/lib/wallet/core";
 import {
   exportSecretKey,
   generateWallet,
   importWalletSigner,
   unwrapSeed,
   wrapSeed,
-} from "../src/lib/wallet/crypto";
-import type { WalletPasskeys } from "../src/lib/wallet/passkey";
+} from "../apps/web/src/lib/wallet/crypto";
+import type { WalletPasskeys } from "../apps/web/src/lib/wallet/passkey";
 import type {
   WalletVaultStatus,
   WalletWrapper,

@@ -235,7 +235,7 @@ The service worker and installation UI are enabled in production builds. Vite de
 stays free of cached bundles. For local testing, run `bun run build` then `bun run preview`;
 localhost is a secure-context exception. Public hosting must use HTTPS and serve `sw.js`,
 `manifest.webmanifest`, and the icon files from this origin. Cloudflare's existing asset
-configuration serves those files and the security/cache headers in `public/_headers`.
+configuration serves those files and the security/cache headers in `apps/web/public/_headers`.
 
 Run `bun run test:pwa` for a disposable, non-incognito Chrome profile checking real browser
 installability diagnostics, the active worker, offline shell and cache boundaries. Install
@@ -341,21 +341,18 @@ an independent fan project and is not affiliated with the Wikimedia Foundation.
 ## Project map
 
 ```
-src/pages/Landing.tsx        marketing page and card showcase
-src/pages/Play.tsx           Wikipedia search and preview mint controls
-src/components/GameCard.tsx  the card component
-src/components/CardModal.tsx card details and ownership actions
-src/components/PackOpening.tsx
-src/components/DuelGame.tsx
-src/lib/solana.ts            Phantom/Solflare/Backpack adapter, Umi mint, HTTP confirmation
-src/lib/wallet.ts            browser wallet state and connection
-worker/api.ts                Effect-composed game API
-worker/wiki.ts               Wikipedia article + pageview ingestion
-worker/solana.ts             server-side mint transaction verification
-packages/domain/card-engine.ts        rarity, stats, categories
-packages/domain/domain.ts             Effect schemas
-migrations/                  Better Auth + game schema
-scripts/                     dev orchestrator, migrations, e2e tests
+apps/web/              Solid frontend and PWA assets
+apps/server/           Effect server scaffold
+apps/demo-web/         Three.js visualization
+apps/demo-server/      Simulation HTTP and WebSocket API
+packages/simulation/   Rust world model and LiteSVM execution
+packages/domain/       Game rules and shared schemas
+packages/client/       Effect API client
+packages/contracts/    Server contracts
+programs/wikigems/     Anchor program
+worker/                Production game API and Solana adapters
+migrations/            Better Auth and game schema
+scripts/               Development commands, migrations and browser tests
 ```
 
 ## Frontend architecture

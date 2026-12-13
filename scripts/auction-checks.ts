@@ -6,7 +6,7 @@ import {
   auctionCards,
   formatAuctionAmount,
   previewAuctions,
-} from "../src/lib/auction-preview";
+} from "../apps/web/src/lib/auction-preview";
 
 const refracting = '.listing-action[data-glass="refract"]';
 

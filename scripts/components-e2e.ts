@@ -1,7 +1,7 @@
 import solid from "@solidjs/vite-plugin";
 
 import { build, type Rollup } from "vite";
-import { showcaseCards } from "../src/lib/preview";
+import { showcaseCards } from "../apps/web/src/lib/preview";
 import { strict as assert } from "node:assert";
 import { chromium } from "playwright-core";
 import { join } from "node:path";
