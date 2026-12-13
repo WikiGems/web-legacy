@@ -21,7 +21,7 @@ const errors: string[] = [];
 const isWithin = (path: string, directory: string) =>
   path.startsWith(resolve(root, directory) + sep);
 
-for (const directory of [...portableRoots, "src"]) {
+for (const directory of [...portableRoots, "apps/web/src"]) {
   for await (const file of new Bun.Glob("**/*.{ts,tsx}").scan(
     join(root, directory),
   )) {
@@ -35,7 +35,7 @@ for (const directory of [...portableRoots, "src"]) {
         errors.push(
           `${relative}: obsolete framework import ${dependency.path}`,
         );
-      if (isWithin(resolve(root, relative), "src/components/ui")) {
+      if (isWithin(resolve(root, relative), "apps/web/src/components/ui")) {
         if (dependency.path === "effect")
           errors.push(
             `${relative}: UI primitive must stay runtime-agnostic (imports effect)`,
@@ -43,8 +43,8 @@ for (const directory of [...portableRoots, "src"]) {
         if (dependency.path.startsWith(".")) {
           const target = resolve(root, dirname(relative), dependency.path);
           if (
-            isWithin(target, "src/runtime") ||
-            isWithin(target, "src/services")
+            isWithin(target, "apps/web/src/runtime") ||
+            isWithin(target, "apps/web/src/services")
           )
             errors.push(
               `${relative}: UI primitive must stay runtime-agnostic (${dependency.path})`,
@@ -54,12 +54,14 @@ for (const directory of [...portableRoots, "src"]) {
       if (dependency.path.startsWith(".")) {
         const target = resolve(root, dirname(relative), dependency.path);
         const allowedRoots =
-          directory === "src" ? ["src", ...portableRoots] : portableRoots;
+          directory === "apps/web/src"
+            ? ["apps/web/src", ...portableRoots]
+            : portableRoots;
         if (!allowedRoots.some((allowed) => isWithin(target, allowed)))
           errors.push(
             `${relative}: import crosses platform boundary: ${dependency.path}`,
           );
-      } else if (directory !== "src") {
+      } else if (directory !== "apps/web/src") {
         const allowed =
           dependency.path === "effect" ||
           dependency.path === "@tanstack/react-query" ||
@@ -68,17 +70,19 @@ for (const directory of [...portableRoots, "src"]) {
           errors.push(`${relative}: platform dependency ${dependency.path}`);
       }
     }
-    if (directory !== "src" && browserGlobals.test(source))
+    if (directory !== "apps/web/src" && browserGlobals.test(source))
       errors.push(`${relative}: browser global in a portable package`);
   }
 }
-const manifest = await Bun.file(join(root, "package.json")).json();
-for (const name of Object.keys({
-  ...manifest.dependencies,
-  ...manifest.devDependencies,
-})) {
-  if (obsoleteFrameworks.test(name))
-    errors.push(`package.json: obsolete framework dependency ${name}`);
+for (const file of ["package.json", "apps/web/package.json"]) {
+  const manifest = await Bun.file(join(root, file)).json();
+  for (const name of Object.keys({
+    ...manifest.dependencies,
+    ...manifest.devDependencies,
+  })) {
+    if (obsoleteFrameworks.test(name))
+      errors.push(`${file}: obsolete framework dependency ${name}`);
+  }
 }
 if (errors.length) throw new Error(errors.join("\n"));
 console.log(

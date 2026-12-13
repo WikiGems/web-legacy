@@ -13,7 +13,7 @@ import {
 } from "@wikigems/domain/domain";
 import { WalletVaultStatusSchema } from "@wikigems/domain/wallet-vault";
 import type { chainRpcFixture } from "../tests/chain-fixture";
-import { showcaseCards } from "../src/lib/preview";
+import { showcaseCards } from "../apps/web/src/lib/preview";
 
 async function get<S extends Schema.ConstraintDecoder<unknown, never>>(
   page: Page,

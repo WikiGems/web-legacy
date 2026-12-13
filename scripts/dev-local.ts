@@ -213,7 +213,7 @@ try {
   await waitFor("http://127.0.0.1:8787/api/health", "Worker");
 
   console.log("→ starting Vite on :5173");
-  start(["vite", "--port", "5173"], "vite", { ...process.env });
+  start(["vite", "apps/web", "--port", "5173"], "vite", { ...process.env });
 
   console.log("\n  WikiGems local stack is live at http://localhost:5173");
   console.log("  Use localhost (not 127.0.0.1) so WebAuthn passkeys bind.");

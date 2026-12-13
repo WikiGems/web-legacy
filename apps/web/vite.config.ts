@@ -65,7 +65,7 @@ export default defineConfig({
     exclude: ["@ui-sdk/core"],
   },
   build: {
-    outDir: "dist/client",
+    outDir: "../../dist/client",
     emptyOutDir: true,
     target: "es2022",
   },

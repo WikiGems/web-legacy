@@ -12,7 +12,7 @@
     "secrets/**",
     "migrations/**",
     "programs/**",
-    "public/**",
+    "apps/web/public/**",
     "node_modules/**"
   ]
 }

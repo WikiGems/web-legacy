@@ -1,13 +1,16 @@
 # Monorepo foundations
 
-The repository is a private Bun workspace plus a Cargo workspace. The existing
-frontend, Worker, shared modules, migrations, and development commands live at
-the repository root.
+The Bun and Cargo workspaces share one repository. Root commands orchestrate the
+applications and the Cloudflare Worker. Each frontend has its own Vite build.
 
 | Location                            | Responsibility                                                                   |
 | ----------------------------------- | -------------------------------------------------------------------------------- |
-| `src/`                              | Solid 2 frontend (Effect services, TanStack Solid Router, Tailwind 4 + UI SDK)   |
+| `apps/web/src/`                              | Solid 2 frontend (Effect services, TanStack Solid Router, Tailwind 4 + UI SDK)   |
 | `worker/`, `packages/domain/`, `migrations/` | Existing API, game contracts, and database migrations                            |
+| `apps/demo-web/` | Three.js renderer and simulation controls |
+| `apps/demo-server/` | Axum HTTP and WebSocket API, optional static hosting |
+| `packages/simulation/` | Deterministic world, bot decisions and LiteSVM execution |
+| `packages/client/` | Portable client services |
 | `apps/server/`                      | New TypeScript / Effect v4 server and service composition                        |
 | `packages/contracts/`               | New server contracts; independent of legacy UI and worker                        |
 | `programs/wikigems/`                | Anchor Solana program: minting, marketplace, dormancy ([onchain.md](onchain.md))  |

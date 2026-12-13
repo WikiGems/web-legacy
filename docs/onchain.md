@@ -407,7 +407,7 @@ post-upgrade compatibility.
 
 V1 runs the wallet core on the app origin. An XSS vulnerability on that
 origin could request signatures or interfere with the confirmation. The
-message interface in `src/lib/wallet/core.ts` provides a boundary for moving
+message interface in `apps/web/src/lib/wallet/core.ts` provides a boundary for moving
 the core into a separate-origin iframe later.
 
 Crossmint wallets don't fit these requirements. Passkey signers cannot export keys,

@@ -66,7 +66,7 @@ if (
   process.argv.includes("--auctions") ||
   process.argv.includes("--route-loading")
 ) {
-  const headers = await Bun.file("public/_headers").text();
+  const headers = await Bun.file("apps/web/public/_headers").text();
   const policy = headers.match(/Content-Security-Policy: (.+)/)?.[1];
   assert(policy, "The navigation test must enforce the app's CSP");
   assetHeaders.set("Content-Security-Policy", policy);
@@ -246,7 +246,7 @@ try {
     await page
       .getByRole("button", { name: "Change profile picture", exact: true })
       .click();
-    await (await fileChooser).setFiles("public/gem.png");
+    await (await fileChooser).setFiles("apps/web/public/gem.png");
     await page.getByText("Profile picture updated.", { exact: true }).waitFor();
     assert.equal(
       await page.getByTestId("account-identity").locator("img").count(),
