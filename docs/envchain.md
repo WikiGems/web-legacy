@@ -20,12 +20,11 @@ long as it runs. Stopping and starting the app reads Keychain again.
 
 ## Copy your existing settings once
 
-From this project's directory, install envchain if needed:
+Enter the Nix shell from the project directory. It includes envchain.
 
 ```sh
-brew install envchain
-flox activate
-bun install
+nix develop
+bun install --frozen-lockfile
 ```
 
 Import the settings from your existing `.env`:
@@ -50,7 +49,7 @@ the database accepts the token.
 
 ## Start the app
 
-In a terminal with Flox active, run:
+In a terminal in the Nix shell, run:
 
 ```sh
 bun run dev
@@ -64,7 +63,7 @@ If `TURSO_DATABASE_URL` is `http://127.0.0.1:8080`, the command also starts a lo
 With a hosted Turso URL, it uses that hosted database and applies migrations there.
 Press **Ctrl+C** to stop the app.
 
-For later sessions, run `flox activate` and `bun run dev`. Importing again is unnecessary.
+For later sessions, run `nix develop` and `bun run dev`. Importing again is unnecessary.
 The `dev:web`, `dev:worker`, `db:migrate`, and `db:generate` commands each read the bundle once
 when launched separately.
 
@@ -96,7 +95,7 @@ Changing a token in Keychain does not create or revoke a token at Turso.
 
 ## Set up another Mac without an .env
 
-Install envchain, activate Flox, and install dependencies as above. Then run:
+Enter the Nix shell and install dependencies as above. Then run:
 
 ```sh
 bun run secrets:setup
@@ -122,7 +121,7 @@ A namespace groups names, but each item has its own permission. That caused the 
 The current launcher uses only the new bundle. The old items are unused and can be removed
 in Keychain Access after you check the new setup. Do not add individual items to the new namespace.
 
-If envchain is missing, run `brew install envchain`. If Keychain is locked, unlock your login
+If envchain is missing, run `nix develop`. If Keychain is locked, unlock your login
 keychain and retry. A locked keychain can require an additional unlock dialog.
 If a required setting is missing, use `bun run secrets:set NAME`.
 Avoid commands that dump the environment because they can print secrets.
@@ -149,7 +148,7 @@ bun run secrets:set EMAIL_FROM
 
 Restart local development after changing these settings. Empty settings leave email
 verification unavailable, with a clear retryable message. The key stays server-side.
-For the deployed Worker, set `RESEND_API_KEY` with `bunx wrangler secret put RESEND_API_KEY`
+For the deployed Worker, set `RESEND_API_KEY` with `wrangler secret put RESEND_API_KEY`
 and set the `EMAIL_FROM` Worker variable to your sender (for example,
 `WikiGems <accounts@your-domain.example>`). These are configuration instructions;
 provider credentials, sender verification and live email delivery are not configured

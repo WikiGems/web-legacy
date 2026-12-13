@@ -175,7 +175,7 @@ try {
   console.log("→ starting Worker on :8787 (local R2 + local LiteSVM chain)");
   start(
     [
-      "wrangler",
+      process.env.WIKIGEMS_WRANGLER ?? "wrangler",
       "dev",
       "--local",
       "--persist-to",

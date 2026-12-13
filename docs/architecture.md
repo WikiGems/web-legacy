@@ -16,7 +16,7 @@ the repository root.
 
 ## Local development
 
-Activate Flox, then run `bun install --frozen-lockfile` at the repository root.
+Run `nix develop`, then run `bun install --frozen-lockfile` at the repository root.
 `bun run dev` continues to start the existing app. Start the separate server with
 `bun run dev:server`; it binds only to `127.0.0.1:3001`. Set
 `WIKIGEMS_SERVER_PORT` to choose another port. No database or secrets are required
@@ -155,14 +155,13 @@ Tests run the compiled program against the real mainnet Metaplex Core binary in
 LiteSVM, inside `cargo test`. No validator, keys or network configuration are
 needed beyond the one-time fixture download.
 
-`bun run build:program` invokes Solana's `cargo build-sbf`, which uses its own
-platform-tools compiler rather than host Rust. Flox's `solana-cli` package does
-not include this subcommand, so install the tools explicitly (a separate local
-prerequisite, not run by repository setup):
+The Nix shell provides Anchor 1.2.2 and builds cargo-build-sbf 4.6.0 from its
+published crate and Cargo.lock. The wrapper selects the pinned platform-tools
+v1.58 compiler for SBF builds without changing your Rustup configuration.
+Host tests and the demo server use the shell's native Rust compiler.
 
 ```sh
-cargo install cargo-build-sbf --version 4.6.0 --locked   # platform-tools v1.58
-cargo install anchor-cli --version 1.2.2 --locked        # IDL generation
+nix develop
 bun run test:program   # fetches Core, builds the .so, runs the LiteSVM tests
 bun run idl:program    # regenerates programs/wikigems/idl/wikigems_program.json
 ```

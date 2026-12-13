@@ -169,7 +169,7 @@ if (action === "exec" || action === "exec-set") {
 }
 
 if (!Bun.which("envchain"))
-  fail("Install envchain with brew install envchain. See docs/envchain.md.");
+  fail("Run nix develop to make envchain available. See docs/envchain.md.");
 
 if (action === "import") {
   if (!(await Bun.file(".env").exists()))

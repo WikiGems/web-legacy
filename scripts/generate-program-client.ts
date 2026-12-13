@@ -13,4 +13,4 @@ await createFromRoot(rootNodeFromAnchor(idl as AnchorIdl)).accept(
   }),
 );
 
-await $`bunx oxfmt worker/chain/generated`;
+await $`oxfmt worker/chain/generated`;
