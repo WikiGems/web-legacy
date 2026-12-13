@@ -98,14 +98,12 @@ try {
 
   if (prodMode) {
     console.log("→ building Three.js static web bundle");
-    await runStep(
-      ["bun", "run", "--cwd", "apps/demo-web", "build"],
-      "Three.js web build",
-    );
+    await runStep(["bun", "run", "demo:build:web"], "Three.js web build");
   }
 
   const serverEnv = {
     ...process.env,
+    ...(prodMode ? { DEMO_STATIC_DIR: "apps/demo-web/dist" } : {}),
     DEMO_SEED: seed,
     DEMO_PORT: port,
   };
@@ -124,6 +122,7 @@ try {
     console.log("→ starting Three.js Vite dev server on :5174");
     start(["bun", "run", "--cwd", "apps/demo-web", "dev"], "demo-web", {
       ...process.env,
+      DEMO_PORT: port,
     });
     console.log("\n  WikiGems 3D Demo is live at http://localhost:5174");
     console.log(`  Rust LiteSVM backend:       http://127.0.0.1:${port}`);
