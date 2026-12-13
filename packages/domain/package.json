@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./amounts": "./amounts.ts",
+    "./wallet-vault": "./wallet-vault.ts",
     "./domain": "./domain.ts",
     "./account": "./account.ts",
     "./card-engine": "./card-engine.ts",

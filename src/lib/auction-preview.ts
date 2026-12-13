@@ -1,4 +1,4 @@
-import { dollarDecimal } from "../../shared/amounts";
+import { dollarDecimal } from "@wikigems/domain/amounts";
 import { showcaseCards } from "./preview";
 
 // Preview amounts use integer micro-USDC, so six-decimal bids stay exact.

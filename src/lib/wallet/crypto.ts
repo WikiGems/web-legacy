@@ -3,7 +3,7 @@ import {
   decodeBase64Url,
   encodeBase64Url,
   type WalletWrapper,
-} from "../../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 
 type Bytes = Uint8Array<ArrayBuffer>;
 type WrapContext = Pick<

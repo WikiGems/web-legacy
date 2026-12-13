@@ -6,7 +6,7 @@
  *   bun run dev:faucet 7xKX... 25
  */
 import { isAddress } from "@solana/kit";
-import { formatDollars, parseDollars } from "../shared/amounts";
+import { formatDollars, parseDollars } from "@wikigems/domain/amounts";
 import { DEFAULT_LOCAL_RPC_PORT } from "./local-chain";
 
 const [walletArg, dollarsArg = "25"] = process.argv.slice(2);

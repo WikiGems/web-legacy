@@ -7,7 +7,7 @@ import {
   formatDollars,
   parseDollars,
   splitPrice,
-} from "../../shared/amounts";
+} from "@wikigems/domain/amounts";
 import {
   marketError,
   pollSubmitted,

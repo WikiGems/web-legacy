@@ -2,7 +2,7 @@ import { Context, Effect, Layer, Stream, SubscriptionRef } from "effect";
 import {
   encodeBase64,
   type WalletVaultStatus,
-} from "../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import {
   WalletError,
   installedWallets,

@@ -5,7 +5,7 @@ import type {
   Listing,
   Purchase,
   Rarity,
-} from "../shared/domain";
+} from "@wikigems/domain/domain";
 import type { Selectable } from "kysely";
 import type {
   CardTable,

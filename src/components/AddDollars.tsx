@@ -2,7 +2,7 @@ import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { Api } from "@wikigems/client";
 import type { WalletBalanceSchema } from "@wikigems/domain/domain";
 import qrCode from "qrcode-generator";
-import { formatDollars } from "../../shared/amounts";
+import { formatDollars } from "@wikigems/domain/amounts";
 import { runUi } from "../runtime";
 import { Button } from "./ui/button";
 import {

@@ -7,7 +7,7 @@ the repository root.
 | Location                            | Responsibility                                                                   |
 | ----------------------------------- | -------------------------------------------------------------------------------- |
 | `src/`                              | Solid 2 frontend (Effect services, TanStack Solid Router, Tailwind 4 + UI SDK)   |
-| `worker/`, `shared/`, `migrations/` | Existing API, game contracts, and database migrations                            |
+| `worker/`, `packages/domain/`, `migrations/` | Existing API, game contracts, and database migrations                            |
 | `apps/server/`                      | New TypeScript / Effect v4 server and service composition                        |
 | `packages/contracts/`               | New server contracts; independent of legacy UI and worker                        |
 | `programs/wikigems/`                | Anchor Solana program: minting, marketplace, dormancy ([onchain.md](onchain.md))  |
@@ -36,7 +36,7 @@ The new server does not replace or proxy the existing worker.
 ## Domain and trust boundaries
 
 The initial contracts are intentionally small, versioned by package, and separate
-from the current `shared/` game contracts. Integrate or migrate those existing
+from the current `packages/domain/` game contracts. Integrate or migrate those existing
 schemas when the frontend migration is authorized rather than maintaining two
 competing implementations of the same behavior.
 

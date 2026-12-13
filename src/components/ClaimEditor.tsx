@@ -4,7 +4,7 @@ import { Api, ApiError } from "@wikigems/client";
 import type { Card } from "@wikigems/domain/domain";
 import { Effect } from "effect";
 import bs58 from "bs58";
-import { formatDollars } from "../../shared/amounts";
+import { formatDollars } from "@wikigems/domain/amounts";
 import {
   marketError,
   pollSubmitted,

@@ -6,7 +6,7 @@ import {
   avatarMime,
   normalizeUsername,
   normalizeXHandle,
-} from "../shared/account";
+} from "@wikigems/domain/account";
 import type { WikiGemsAuth } from "./auth";
 import { avatarUrl, changeAvatar, type AvatarEnv } from "./avatars";
 import { createDb } from "./db";

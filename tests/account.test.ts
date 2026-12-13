@@ -3,7 +3,7 @@ import { handleAccount } from "../worker/account";
 import { createOnboardingToken } from "../worker/onboarding";
 import { accountFixture } from "./account-fixture";
 import { Schema } from "effect";
-import { AccountProfileSchema } from "../shared/account";
+import { AccountProfileSchema } from "@wikigems/domain/account";
 
 const AuthenticationOptionsSchema = Schema.Struct({
   allowCredentials: Schema.optionalKey(Schema.Array(Schema.Unknown)),

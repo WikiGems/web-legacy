@@ -3,7 +3,10 @@ import { Keypair } from "@solana/web3.js";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import bs58 from "bs58";
 import { describe, expect, test, vi } from "vitest";
-import { decodeBase64Url, encodeBase64Url } from "../shared/wallet-vault";
+import {
+  decodeBase64Url,
+  encodeBase64Url,
+} from "@wikigems/domain/wallet-vault";
 import { createWalletCore } from "../src/lib/wallet/core";
 import {
   exportSecretKey,
@@ -13,7 +16,10 @@ import {
   wrapSeed,
 } from "../src/lib/wallet/crypto";
 import type { WalletPasskeys } from "../src/lib/wallet/passkey";
-import type { WalletVaultStatus, WalletWrapper } from "../shared/wallet-vault";
+import type {
+  WalletVaultStatus,
+  WalletWrapper,
+} from "@wikigems/domain/wallet-vault";
 
 const seed = new Uint8Array(32).fill(42);
 const prf = new Uint8Array(32).fill(62);

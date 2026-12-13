@@ -3,12 +3,12 @@ import { ed25519 } from "@noble/curves/ed25519.js";
 import bs58 from "bs58";
 import { Schema } from "effect";
 import { accountFixture } from "./account-fixture";
-import { WalletChallengeSchema } from "../shared/domain";
+import { WalletChallengeSchema } from "@wikigems/domain/domain";
 import {
   encodeBase64Url,
   WalletVaultStatusSchema,
   type VaultProofPurpose,
-} from "../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import { handleApi } from "../worker/api";
 
 const root = "/api/wallet";

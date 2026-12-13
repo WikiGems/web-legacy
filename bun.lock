@@ -94,7 +94,7 @@
         "effect": "4.0.5",
       },
     },
-    "shared": {
+    "packages/domain": {
       "name": "@wikigems/domain",
       "version": "0.1.0",
       "dependencies": {
@@ -915,7 +915,7 @@
 
     "@wikigems/demo-web": ["@wikigems/demo-web@workspace:apps/demo-web"],
 
-    "@wikigems/domain": ["@wikigems/domain@workspace:shared"],
+    "@wikigems/domain": ["@wikigems/domain@workspace:packages/domain"],
 
     "@wikigems/infra": ["@wikigems/infra@workspace:infra"],
 

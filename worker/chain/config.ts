@@ -7,7 +7,7 @@ import {
 } from "@solana/kit";
 import type { Env } from "../env";
 import { HttpError } from "../http-error";
-import { parseUsdcMinor } from "../../shared/amounts";
+import { parseUsdcMinor } from "@wikigems/domain/amounts";
 import { WIKIGEMS_PROGRAM_PROGRAM_ADDRESS } from "./generated";
 
 export function chainNotConfigured() {

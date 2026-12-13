@@ -10,8 +10,8 @@ import {
   MarketResponseSchema,
   PayoutSetupSchema,
   PurchaseSchema,
-} from "../shared/domain";
-import { WalletVaultStatusSchema } from "../shared/wallet-vault";
+} from "@wikigems/domain/domain";
+import { WalletVaultStatusSchema } from "@wikigems/domain/wallet-vault";
 import type { chainRpcFixture } from "../tests/chain-fixture";
 import { showcaseCards } from "../src/lib/preview";
 

@@ -43,7 +43,7 @@ Vercel UI SDK (`@ui-sdk/solid` and `@ui-sdk/core`) powers interactive behaviors 
 
 | Location | Owns | Native reuse |
 | --- | --- | --- |
-| `shared` / `@wikigems/domain` | Effect schemas, account validation, card generation, featured data | Directly reusable |
+| `packages/domain` / `@wikigems/domain` | Effect schemas, account validation, card generation, featured data | Directly reusable |
 | `packages/client` / `@wikigems/client` | `Api` service, response validation, cancellable operations, Wikipedia search | Directly reusable with native transport |
 | `packages/contracts` | Marketplace/server contracts and precise USDC amounts | Directly reusable |
 | `src` | Solid components, routes, CSS, Effect browser services, PWA | Replace with native implementations |

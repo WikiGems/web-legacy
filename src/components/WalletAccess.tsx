@@ -1,7 +1,7 @@
 import { createSignal, onSettled, Show } from "solid-js";
 import { Wallet } from "../services/wallet";
 import { runUi } from "../runtime";
-import type { WalletVaultStatus } from "../../shared/wallet-vault";
+import type { WalletVaultStatus } from "@wikigems/domain/wallet-vault";
 import { WalletConnections } from "./WalletModal";
 import { Button } from "./ui/button";
 import { Alert } from "./ui/feedback";

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/solid-router";
 import { Api, ApiError } from "@wikigems/client";
 import type { Listing } from "@wikigems/domain/domain";
 import { Effect } from "effect";
-import { formatDollars } from "../../shared/amounts";
+import { formatDollars } from "@wikigems/domain/amounts";
 import {
   marketError,
   pollSubmitted,
