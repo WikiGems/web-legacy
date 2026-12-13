@@ -14,11 +14,13 @@ use axum::{
     Json, Router,
 };
 use futures_util::{SinkExt, StreamExt};
-use serde::Deserialize;
 use tokio::sync::broadcast;
 use tower_http::{
     cors::CorsLayer,
     services::{ServeDir, ServeFile},
+};
+use wikigems_demo_server::{
+    AddPlayerBody, ChainToggleBody, ControlAction, SimControlBody, SleepBody, TakeoverBody,
 };
 
 use wikigems_simulation::{DemoWorld, PlayerAction, TickBroadcast};
@@ -35,38 +37,6 @@ impl AppState {
             let _ = self.tx.send(json);
         }
     }
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct SimControlBody {
-    action: String,
-    speed: Option<f64>,
-    seed: Option<u64>,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct ChainToggleBody {
-    halted: bool,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct AddPlayerBody {
-    handle: Option<String>,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct SleepBody {
-    sleeping: bool,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct TakeoverBody {
-    active: bool,
 }
 
 async fn health() -> impl IntoResponse {
@@ -87,22 +57,22 @@ async fn sim_control(
 ) -> impl IntoResponse {
     let update = {
         let mut world = state.world.lock().unwrap();
-        match body.action.as_str() {
-            "pause" => {
+        match body.action {
+            ControlAction::Pause => {
                 world.paused = true;
                 TickBroadcast {
                     snapshot: world.snapshot(),
                     new_events: vec![],
                 }
             }
-            "resume" => {
+            ControlAction::Resume => {
                 world.paused = false;
                 TickBroadcast {
                     snapshot: world.snapshot(),
                     new_events: vec![],
                 }
             }
-            "speed" => {
+            ControlAction::Speed => {
                 if let Some(speed) = body.speed {
                     world.speed = speed.clamp(0.25, 4.0);
                 }
@@ -111,12 +81,12 @@ async fn sim_control(
                     new_events: vec![],
                 }
             }
-            "step" => world.step_tick(),
-            "reset" => {
+            ControlAction::Step => world.step_tick(),
+            ControlAction::Reset => {
                 let seed = body.seed.unwrap_or(world.seed);
                 world.reset(seed)
             }
-            _ => {
+            ControlAction::Unknown => {
                 return (
                     StatusCode::BAD_REQUEST,
                     Json(serde_json::json!({ "error": "Unknown control action" })),

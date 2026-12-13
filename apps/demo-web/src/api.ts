@@ -1,4 +1,13 @@
-import type { PlayerAction, TickBroadcast, WorldSnapshot } from "./types";
+import type {
+  PlayerAction,
+  TickBroadcast,
+  WorldSnapshot,
+  SimControlBody,
+  ChainToggleBody,
+  SleepBody,
+  TakeoverBody,
+  AddPlayerBody,
+} from "./contract.generated";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -22,32 +31,30 @@ export const demoApi = {
     return (await res.json()) as WorldSnapshot;
   },
 
-  control(body: {
-    action: "pause" | "resume" | "step" | "speed" | "reset";
-    speed?: number;
-    seed?: number;
-  }): Promise<TickBroadcast> {
+  control(body: SimControlBody): Promise<TickBroadcast> {
     return postJson("/api/sim/control", body);
   },
 
   setChainHalted(halted: boolean): Promise<TickBroadcast> {
-    return postJson("/api/sim/chain", { halted });
+    return postJson("/api/sim/chain", { halted } satisfies ChainToggleBody);
   },
 
   addPlayer(handle?: string): Promise<TickBroadcast> {
-    return postJson("/api/sim/players", { handle: handle || undefined });
+    return postJson("/api/sim/players", {
+      handle: handle || undefined,
+    } satisfies AddPlayerBody);
   },
 
   setSleep(playerId: string, sleeping: boolean): Promise<TickBroadcast> {
     return postJson(`/api/sim/players/${encodeURIComponent(playerId)}/sleep`, {
       sleeping,
-    });
+    } satisfies SleepBody);
   },
 
   setTakeover(playerId: string, active: boolean): Promise<TickBroadcast> {
     return postJson(
       `/api/sim/players/${encodeURIComponent(playerId)}/takeover`,
-      { active },
+      { active } satisfies TakeoverBody,
     );
   },
 
