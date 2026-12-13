@@ -12,15 +12,15 @@ import {
   type MarketConfigSchema,
   type WalletBalanceSchema,
   type Trade,
-} from "../shared/domain";
+} from "@wikigems/domain/domain";
 import {
   MAX_PACKS,
   PACK_INTERVAL_MS,
   PACK_SIZE,
   RARITY_META,
   draftFromArticle,
-} from "../shared/card-engine";
-import { featuredArticles } from "../shared/featured";
+} from "@wikigems/domain/card-engine";
+import { featuredArticles } from "@wikigems/domain/featured";
 import type { WikiGemsAuth } from "./auth";
 import { createDb, type GameDb, type ProfileTable } from "./db";
 import type { Env } from "./env";

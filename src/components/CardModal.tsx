@@ -2,7 +2,7 @@ import { createSignal, Show } from "solid-js";
 import { Api } from "@wikigems/client";
 import type { Card, MarketConfigSchema } from "@wikigems/domain/domain";
 import { explorerAddressUrl } from "@wikigems/domain/card-engine";
-import { formatDollars } from "../../shared/amounts";
+import { formatDollars } from "@wikigems/domain/amounts";
 import { marketError } from "../lib/market-ui";
 import { showToast } from "../lib/ui";
 import { runUi } from "../runtime";

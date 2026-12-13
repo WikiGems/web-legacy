@@ -1,5 +1,5 @@
 import { Kysely, type Generated, type GeneratedAlways } from "kysely";
-import type { ChainOperationState } from "../shared/domain";
+import type { ChainOperationState } from "@wikigems/domain/domain";
 import { LibsqlDialect } from "@libsql/kysely-libsql";
 import type { Env } from "./env";
 

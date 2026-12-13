@@ -2,7 +2,7 @@ import { Schema } from "effect";
 import bs58 from "bs58";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import type { Kysely } from "kysely";
-import { WalletLinkSchema } from "../shared/domain";
+import { WalletLinkSchema } from "@wikigems/domain/domain";
 import {
   AddVaultWrapperSchema,
   CreateVaultSchema,
@@ -14,7 +14,7 @@ import {
   type VaultProofPurpose,
   type WalletVaultStatus,
   type WalletWrapper,
-} from "../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import type { WikiGemsAuth } from "./auth";
 import type { Database, ProfileTable } from "./db";
 import type { Env } from "./env";

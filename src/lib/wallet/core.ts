@@ -6,7 +6,7 @@ import {
   type VaultProofPurpose,
   type WalletVaultStatus,
   type WalletWrapper,
-} from "../../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import { WalletError } from "./error";
 import type { walletVaultApi } from "./api";
 import {

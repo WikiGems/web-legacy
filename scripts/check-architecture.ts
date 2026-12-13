@@ -8,7 +8,7 @@ const transpilers = {
   tsx: new Bun.Transpiler({ loader: "tsx" }),
 };
 const portableRoots = [
-  "shared",
+  "packages/domain",
   "packages/client/src",
   "packages/contracts/src",
 ];

@@ -1,6 +1,6 @@
-import { categoryFor } from "../shared/card-engine";
-import type { FeaturedArticle } from "../shared/domain";
-import { featuredArticles } from "../shared/featured";
+import { categoryFor } from "@wikigems/domain/card-engine";
+import type { FeaturedArticle } from "@wikigems/domain/domain";
+import { featuredArticles } from "@wikigems/domain/featured";
 
 const USER_AGENT = "WikiGems/0.1 (https://github.com/osbyrne/wikigems)";
 

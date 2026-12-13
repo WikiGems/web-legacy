@@ -1,11 +1,11 @@
 import { Schema } from "effect";
-import { WalletChallengeSchema } from "../../../shared/domain";
+import { WalletChallengeSchema } from "@wikigems/domain/domain";
 import {
   WalletVaultStatusSchema,
   encodeBase64,
   type VaultProofPurpose,
   type WalletWrapper,
-} from "../../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import { createWalletCore } from "./core";
 import { browserPasskeys } from "./passkey";
 import { WalletError } from "./error";

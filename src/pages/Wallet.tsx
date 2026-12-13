@@ -21,7 +21,7 @@ import { Wallet as WalletService } from "../services/wallet";
 import {
   MAX_WALLET_WRAPPERS,
   type WalletVaultStatus,
-} from "../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 
 export default function Wallet() {
   const session = useSession();

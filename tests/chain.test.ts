@@ -19,7 +19,7 @@ import {
 } from "@solana-program/token";
 import { makeSignature } from "better-auth/crypto";
 import type { expect as vitestExpect, test as vitestTest } from "vitest";
-import type { Claim, Purchase } from "../shared/domain";
+import type { Claim, Purchase } from "@wikigems/domain/domain";
 import { handleApi } from "../worker/api";
 import { createAuth } from "../worker/auth";
 import { handleGemMetadata } from "../worker/card-metadata";
@@ -29,7 +29,7 @@ import {
   parseDollars,
   parseUsdcMinor,
   splitPrice,
-} from "../shared/amounts";
+} from "@wikigems/domain/amounts";
 import {
   WIKIGEMS_PROGRAM_PROGRAM_ADDRESS as programAddress,
   parseMintGemInstruction,

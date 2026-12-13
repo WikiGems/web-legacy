@@ -1,4 +1,7 @@
-import { decodeBase64Url, encodeBase64Url } from "../../../shared/wallet-vault";
+import {
+  decodeBase64Url,
+  encodeBase64Url,
+} from "@wikigems/domain/wallet-vault";
 import { WalletError } from "./error";
 import { randomBytes } from "./crypto";
 

@@ -43,7 +43,7 @@
     "test": "bun --bun vitest run",
     "test:trade": "bun run build && bun --no-env-file scripts/account-e2e.ts --trade",
     "dev:server": "bun run --cwd apps/server dev",
-    "check:workspaces": "bun run --cwd shared typecheck && bun run --cwd packages/client typecheck && bun run --cwd packages/contracts typecheck && bun run --cwd apps/server typecheck && bun run --cwd infra typecheck",
+    "check:workspaces": "bun run --cwd packages/domain typecheck && bun run --cwd packages/client typecheck && bun run --cwd packages/contracts typecheck && bun run --cwd apps/server typecheck && bun run --cwd infra typecheck",
     "test:server": "bun --bun vitest run apps/server packages/contracts",
     "check:program": "cargo check --workspace --locked",
     "test:program": "bun scripts/fetch-test-programs.ts && bun run build:program && cargo test --workspace --locked",
@@ -117,7 +117,6 @@
   "workspaces": [
     "apps/*",
     "infra",
-    "packages/*",
-    "shared"
+    "packages/*"
   ]
 }

@@ -8,7 +8,7 @@ import type {
 import {
   encodeBase64,
   type WalletVaultStatus,
-} from "../../shared/wallet-vault";
+} from "@wikigems/domain/wallet-vault";
 import { getService, runUi } from "../runtime";
 import { Wallet } from "../services/wallet";
 import { useWalletState } from "./ui";

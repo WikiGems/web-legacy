@@ -325,9 +325,9 @@ fonts, and API calls same-origin.
 
 ## Card generation
 
-`shared/featured.ts` contains 40 hand-picked Wikipedia articles with real yearly pageview counts,
+`packages/domain/featured.ts` contains 40 hand-picked Wikipedia articles with real yearly pageview counts,
 fetched from the Wikipedia REST and pageview APIs. Packs draw mostly from this set plus random live
-Wikipedia articles. `shared/card-engine.ts` derives rarity, attack, defense, and category.
+Wikipedia articles. `packages/domain/card-engine.ts` derives rarity, attack, defense, and category.
 
 Regenerate the featured set with:
 
@@ -352,8 +352,8 @@ src/lib/wallet.ts            browser wallet state and connection
 worker/api.ts                Effect-composed game API
 worker/wiki.ts               Wikipedia article + pageview ingestion
 worker/solana.ts             server-side mint transaction verification
-shared/card-engine.ts        rarity, stats, categories
-shared/domain.ts             Effect schemas
+packages/domain/card-engine.ts        rarity, stats, categories
+packages/domain/domain.ts             Effect schemas
 migrations/                  Better Auth + game schema
 scripts/                     dev orchestrator, migrations, e2e tests
 ```

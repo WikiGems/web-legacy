@@ -11,7 +11,7 @@ import { handleAccount } from "../worker/account";
 import { cleanupAvatars } from "../worker/avatars";
 import { accountFixture } from "./account-fixture";
 import { Schema } from "effect";
-import { AccountProfileSchema } from "../shared/account";
+import { AccountProfileSchema } from "@wikigems/domain/account";
 
 const png = Uint8Array.from(
   atob(

@@ -4,7 +4,7 @@ import { ed25519 } from "@noble/curves/ed25519.js";
 import { Keypair } from "@solana/web3.js";
 import bs58 from "bs58";
 import { Schema } from "effect";
-import { WalletVaultStatusSchema } from "../shared/wallet-vault";
+import { WalletVaultStatusSchema } from "@wikigems/domain/wallet-vault";
 
 import type * as TestSigner from "./wallet-test-signer";
 

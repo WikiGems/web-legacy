@@ -1,7 +1,7 @@
 import type { ListingTable, PurchaseTable, GameDb } from "./db";
 import type { Env } from "./env";
 import { HttpError } from "./http-error";
-import { parseUsdcMinor, splitPrice } from "../shared/amounts";
+import { parseUsdcMinor, splitPrice } from "@wikigems/domain/amounts";
 import { linkedWallet, marketConfig, minimumPrice } from "./chain/config";
 import {
   checkSponsor,

@@ -1,5 +1,5 @@
 import { createMemo, Show } from "solid-js";
-import { dollarDecimal } from "../../shared/amounts";
+import { dollarDecimal } from "@wikigems/domain/amounts";
 import { AnimatedCounter } from "./ui/animated-counter";
 
 export function MoneyAmount(props: { minorUnits: string }) {

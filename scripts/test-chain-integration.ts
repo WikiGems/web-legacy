@@ -43,7 +43,7 @@ import {
   usdcAta,
 } from "../worker/chain/transactions";
 import { preparedOperation } from "../worker/chain/operations";
-import { splitPrice } from "../shared/amounts";
+import { splitPrice } from "@wikigems/domain/amounts";
 
 async function key() {
   const keyPair = await generateKeyPair();
