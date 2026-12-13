@@ -9,8 +9,10 @@ import type {
   AddPlayerBody,
 } from "./contract.generated";
 
+const origin = import.meta.env.VITE_DEMO_API_ORIGIN || window.location.origin;
+
 async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(new URL(url, origin), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -26,7 +28,7 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 
 export const demoApi = {
   async fetchState(): Promise<WorldSnapshot> {
-    const res = await fetch("/api/state");
+    const res = await fetch(new URL("/api/state", origin));
     if (!res.ok) throw new Error(`Failed to fetch state (${res.status})`);
     return (await res.json()) as WorldSnapshot;
   },
@@ -75,8 +77,8 @@ export const demoApi = {
 
     const connect = () => {
       if (closed) return;
-      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-      const url = `${protocol}//${window.location.host}/ws`;
+      const url = new URL("/ws", origin);
+      url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
       socket = new WebSocket(url);
 
       socket.onopen = () => onStatus?.(true);

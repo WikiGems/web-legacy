@@ -366,3 +366,24 @@ Monetary displays use the [Animated counter from Rare UI](https://rareui.com/com
 Optional email verification uses the [OTP input from Rare UI](https://rareui.com/components/otpinput), under the same credited license.
 
 Action notifications use the [Toast component from Rare UI](https://rareui.com/components/toast), under the same credited license.
+
+## 3D demo
+
+Run `bun run demo` for the Vite renderer and Rust API, or `bun run demo:prod`
+to serve both on port 4000. The production game has no dependency on either.
+Run `bun run demo:contract` after changing the Rust payloads and commit the
+generated TypeScript file. Check it with `bun run demo:contract --check`.
+
+### Separate deployment
+
+- Build the renderer with `VITE_DEMO_API_ORIGIN=https://demo-api.example.com bun run demo:build:web`.
+  Publish `apps/demo-web/dist` to a static host. Omit the origin for same-origin
+  HTTP and WebSocket requests. A reverse proxy must forward `/api/*` and upgrade `/ws`.
+- Run `bun run demo:build:server` on the target platform. Copy `dist/demo-server`
+  with its executable permissions to a compatible host and run `./start` there.
+  The bundle includes both Solana binaries. The server defaults to 127.0.0.1
+  and port 4000. Set `DEMO_HOST` and `DEMO_PORT` to change the bind address.
+  Set `DEMO_STATIC_DIR` to an absolute path to the renderer bundle for combined hosting.
+- The demo API allows visitors to control the shared simulation without authentication.
+  Keep it behind an access-controlled proxy for private demos. Use a single instance
+  per world, since state lives in memory and resets on restart.

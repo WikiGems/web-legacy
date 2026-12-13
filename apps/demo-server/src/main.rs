@@ -234,23 +234,6 @@ async fn handle_ws(socket: WebSocket, state: AppState) {
     send_task.abort();
 }
 
-fn find_static_dir() -> Option<PathBuf> {
-    if let Ok(explicit) = std::env::var("DEMO_STATIC_DIR") {
-        let path = PathBuf::from(explicit);
-        if path.join("index.html").exists() {
-            return Some(path);
-        }
-    }
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    [
-        manifest_dir.join("../demo-web/dist"),
-        PathBuf::from("apps/demo-web/dist"),
-        PathBuf::from("dist"),
-    ]
-    .into_iter()
-    .find(|candidate| candidate.join("index.html").exists())
-}
-
 #[tokio::main]
 async fn main() {
     let seed = std::env::var("DEMO_SEED")
@@ -307,8 +290,9 @@ async fn main() {
         .layer(CorsLayer::permissive())
         .with_state(state);
 
-    if let Some(static_dir) = find_static_dir() {
+    if let Some(static_dir) = std::env::var_os("DEMO_STATIC_DIR").map(PathBuf::from) {
         let index = static_dir.join("index.html");
+        assert!(index.is_file(), "DEMO_STATIC_DIR must contain index.html");
         println!(
             "[demo-server] serving Three.js static web app from {}",
             static_dir.display()
@@ -316,7 +300,8 @@ async fn main() {
         app = app.fallback_service(ServeDir::new(static_dir).fallback(ServeFile::new(index)));
     }
 
-    let addr = SocketAddr::from(([127, 0, 0, 1], port));
+    let host = std::env::var("DEMO_HOST").unwrap_or_else(|_| "127.0.0.1".into());
+    let addr = SocketAddr::new(host.parse().expect("DEMO_HOST must be an IP address"), port);
     println!(
         "[demo-server] WikiGems deterministic Rust + LiteSVM server on http://{addr} (seed={seed})"
     );
