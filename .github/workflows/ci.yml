@@ -17,6 +17,21 @@ env:
   LEFTHOOK: "0"
 
 jobs:
+  scope:
+    name: Detect affected workspaces
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.paths.outputs.web }}
+      demo: ${{ steps.paths.outputs.demo }}
+      rust: ${{ steps.paths.outputs.rust }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/ci-scope.sh "$BASE" >> "$GITHUB_OUTPUT"
+
   format:
     name: Format (oxfmt)
     runs-on: ubuntu-latest
@@ -48,6 +63,8 @@ jobs:
       - run: bun run typecheck && bun run check:workspaces
 
   build:
+    needs: scope
+    if: needs.scope.outputs.web == 'true'
     name: Build & Architecture
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -58,6 +75,8 @@ jobs:
       - run: bun run check:architecture && bun run build
 
   test:
+    needs: scope
+    if: needs.scope.outputs.web == 'true'
     name: Test (vitest)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -66,6 +85,35 @@ jobs:
         with: { persist-credentials: false }
       - uses: ./.github/actions/setup
       - run: bun run test
+
+  demo:
+    name: Demo renderer
+    needs: scope
+    if: needs.scope.outputs.demo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: bun run --cwd apps/demo-web typecheck && bun run demo:build:web
+
+  rust:
+    name: Program, simulation and demo API
+    needs: scope
+    if: needs.scope.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: |
+          nix develop .#simulation -c bash -ec '
+            bun run demo:contract --check
+            bun run test:program
+            bun --bun vitest run tests/local-chain.test.ts
+          '
 
   secrets:
     name: Secret Scan (Nix / gitleaks)
@@ -89,14 +137,29 @@ jobs:
   ci:
     name: CI
     if: always()
-    needs: [format, lint, typecheck, build, test, secrets]
+    needs: [scope, format, lint, typecheck, build, test, demo, rust, secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require every job to have succeeded
+      - name: Require all selected checks
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
+          REQUIRED: ${{ needs.scope.result }} ${{ needs.format.result }} ${{ needs.lint.result }} ${{ needs.typecheck.result }} ${{ needs.secrets.result }}
+          WEB: ${{ needs.scope.outputs.web }}
+          DEMO: ${{ needs.scope.outputs.demo }}
+          RUST: ${{ needs.scope.outputs.rust }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          DEMO_RESULT: ${{ needs.demo.result }}
+          RUST_RESULT: ${{ needs.rust.result }}
         run: |
-          for result in $RESULTS; do
-            [ "$result" = "success" ] || { echo "::error::Job failed ($RESULTS)"; exit 1; }
-          done
+          test "$REQUIRED" = "success success success success success"
+          check_selected() {
+            case "$1:$2" in
+              true:success|false:skipped) return 0 ;;
+              *) echo "::error::Unexpected job result $2 for selection '$1'"; exit 1 ;;
+            esac
+          }
+          check_selected "$WEB" "$BUILD_RESULT"
+          check_selected "$WEB" "$TEST_RESULT"
+          check_selected "$DEMO" "$DEMO_RESULT"
+          check_selected "$RUST" "$RUST_RESULT"

@@ -77,6 +77,16 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           tools = self.packages.${system};
+          simulationTools = with pkgs; [
+            tools.ci
+            rustc
+            cargo
+            rustfmt
+            clippy
+            pkg-config
+            openssl
+            tools.cargo-build-sbf
+          ];
           chrome = pkgs.playwright-driver.components.chromium;
           executable =
             {
@@ -87,24 +97,19 @@
             .${system};
         in
         {
+          simulation = pkgs.mkShell { packages = simulationTools; };
           default = pkgs.mkShell {
-            packages = with pkgs; [
-              tools.ci
-              wrangler
-              turso-cli
-              envchain
-              age
-              sops
-              solana-cli
-              anchor
-              rustc
-              cargo
-              rustfmt
-              clippy
-              pkg-config
-              openssl
-              tools.cargo-build-sbf
-            ];
+            packages =
+              simulationTools
+              ++ (with pkgs; [
+                wrangler
+                turso-cli
+                envchain
+                age
+                sops
+                solana-cli
+                anchor
+              ]);
             WIKIGEMS_WRANGLER = "${pkgs.wrangler}/bin/wrangler";
             CHROME_PATH = "${chrome}/${executable}";
           };
