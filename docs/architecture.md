@@ -214,3 +214,15 @@ publishing/deployment scripts belong to the legacy application and are unchanged
 - [Solana Rust programs and SBF builds](https://solana.com/docs/programs/rust)
 - [Metaplex Core](https://developers.metaplex.com/core)
 - [LiteSVM](https://github.com/LiteSVM/litesvm)
+
+## Continuous integration
+
+Formatting, lint, root TypeScript checks and secret scanning run for every change.
+`scripts/ci-scope.sh` selects the production build and tests, the demo renderer,
+and the Rust simulation checks from the Git diff. Moves count as both a deletion
+and an addition. Shared tooling, unknown paths and manual runs select all three.
+The required CI job checks each result against that selection.
+
+The Rust job uses `nix develop .#simulation`. It checks the generated contract,
+builds the Solana program, and tests both the Rust workspace and local RPC.
+The renderer consumes the committed contract and builds without a Rust compiler.
