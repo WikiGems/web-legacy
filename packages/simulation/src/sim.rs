@@ -12,7 +12,7 @@ const INITIAL_PLAYERS: usize = 5;
 const MAX_EVENTS: usize = 80;
 const MAX_HISTORY: usize = 60;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct PlayerStats {
     pub packs_opened: u32,
@@ -22,7 +22,7 @@ pub struct PlayerStats {
     pub mints: u32,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct PlayerState {
     pub id: String,
@@ -37,7 +37,7 @@ pub struct PlayerState {
     pub stats: PlayerStats,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct BidInfo {
     pub bidder_id: String,
@@ -45,7 +45,7 @@ pub struct BidInfo {
     pub amount_minor: u64,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, ts_rs::TS)]
 #[serde(rename_all = "lowercase")]
 pub enum CardStatus {
     Offchain,
@@ -53,7 +53,7 @@ pub enum CardStatus {
     Minted,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct CardState {
     pub gem_id: u64,
@@ -75,7 +75,7 @@ pub struct CardState {
     pub notice_ticks: u64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TradeOffer {
     pub id: u64,
@@ -86,7 +86,7 @@ pub struct TradeOffer {
     pub created_tick: u64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct PendingTxView {
     pub id: u64,
@@ -233,7 +233,7 @@ impl PendingOp {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct SimEvent {
     pub id: u64,
@@ -250,7 +250,7 @@ pub struct SimEvent {
     pub summary: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ValuePoint {
     pub tick: u64,
@@ -259,7 +259,7 @@ pub struct ValuePoint {
     pub avg_card_minor: u64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct MarketMetrics {
     pub total_market_cap_minor: u64,
@@ -280,7 +280,7 @@ pub struct MarketMetrics {
     pub value_history: Vec<ValuePoint>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldSnapshot {
     pub seed: u64,
@@ -295,14 +295,14 @@ pub struct WorldSnapshot {
     pub metrics: MarketMetrics,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TickBroadcast {
     pub snapshot: WorldSnapshot,
     pub new_events: Vec<SimEvent>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, ts_rs::TS)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum PlayerAction {
     OpenPack,

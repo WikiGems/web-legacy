@@ -10,6 +10,7 @@
     "dev:local:reset": "bun --no-env-file scripts/dev-local.ts --reset",
     "dev:faucet": "bun --no-env-file scripts/dev-faucet.ts",
     "dev:chain": "bun --no-env-file scripts/local-chain.ts",
+    "demo:contract": "bun --no-env-file scripts/demo-contract.ts",
     "demo": "bun --no-env-file scripts/demo.ts",
     "demo:prod": "bun --no-env-file scripts/demo.ts --prod",
     "demo:build": "bun scripts/fetch-test-programs.ts && bun run build:program && bun run --cwd apps/demo-web build && cargo build --release --locked -p wikigems-demo-server",

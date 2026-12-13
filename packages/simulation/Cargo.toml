@@ -5,6 +5,7 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-rs.workspace = true
 anchor-lang.workspace = true
 anchor-spl.workspace = true
 mpl-core.workspace = true

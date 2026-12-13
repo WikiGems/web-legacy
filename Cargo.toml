@@ -8,6 +8,7 @@ edition = "2021"
 publish = false
 
 [workspace.dependencies]
+ts-rs = "12.0.1"
 anchor-lang = "=1.2.2"
 mpl-core = "=0.12.1"
 anchor-spl = { version = "=1.2.2", default-features = false, features = [
