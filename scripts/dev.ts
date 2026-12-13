@@ -106,7 +106,7 @@ try {
   );
   start(
     [
-      "wrangler",
+      process.env.WIKIGEMS_WRANGLER ?? "wrangler",
       "dev",
       ...(localDb ? ["--local"] : []),
       "--port",

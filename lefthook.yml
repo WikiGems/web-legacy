@@ -2,17 +2,19 @@
 # Skip once with `LEFTHOOK=0 git commit ...`; CI re-runs every check regardless.
 
 # Fast feedback on every commit: only touches staged files.
+rc: ./scripts/hooks/nix.sh
+
 pre-commit:
   parallel: false # formatting rewrites files, so run it before the checks that read them
   jobs:
     - name: oxfmt
       glob: "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css,html}"
-      run: bunx oxfmt --no-error-on-unmatched-pattern {staged_files}
+      run: oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
     - name: oxlint
       glob: "*.{ts,tsx,js,jsx,mjs,cjs}"
-      run: bunx oxlint --deny-warnings {staged_files}
+      run: oxlint --deny-warnings {staged_files}
 
     - name: tsc
       glob: "*.{ts,tsx}"
@@ -33,7 +35,7 @@ pre-push:
     - name: oxfmt
       run: bun run format:check
     - name: oxlint
-      run: bunx oxlint --deny-warnings
+      run: oxlint --deny-warnings
     - name: tsc
       run: bun run typecheck && bun run check:workspaces
     - name: vitest

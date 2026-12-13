@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: ./.github/actions/setup
-      - run: bunx oxlint --deny-warnings
+      - run: oxlint --deny-warnings
 
   typecheck:
     name: Typecheck (tsc)
@@ -68,7 +68,7 @@ jobs:
       - run: bun run test
 
   secrets:
-    name: Secret Scan (Flox / gitleaks)
+    name: Secret Scan (Nix / gitleaks)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -76,14 +76,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: flox/install-flox-action@5bb9eaaffbeaa699a8251a1ae21ecf4c8e0e37d4 # v2.7.0
-      - uses: flox/activate-action@6abc249840d01f0c59473f21ba74821564d320b7 # v2.0.0
+      - uses: ./.github/actions/setup
+        with:
+          install-deps: "false"
+      - run: bun infra/scripts/ci-secret-scan.ts
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
-        with:
-          command: bun infra/scripts/ci-secret-scan.ts
 
   # Single required status check referenced by branch protection.
   ci:

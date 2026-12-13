@@ -16,9 +16,10 @@ dist/
 secrets/.encrypted.*
 *.log
 .DS_Store
-.flox/run/
-.flox/cache/
-.flox/log/
+.flox/
+.direnv/
+/result
+/result-*
 .wrangler-home/
 .wrangler/
 .alchemy/

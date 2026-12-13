@@ -68,7 +68,7 @@ cards, so the complete game is playable without a wallet.
 
 | Layer                     | Choice                                     |
 | ------------------------- | ------------------------------------------ |
-| Runtime / package manager | Bun 1.4.2 (pinned by Flox)                 |
+| Runtime / package manager | Bun (pinned by Nix)                        |
 | UI                        | Solid 2 + DaisyUI 5 + TanStack Router (Solid) + Effect |
 | Build                     | Vite 8 + Solid plugin + Tailwind CSS 4               |
 | Domain / API composition  | Effect 4.0                                 |
@@ -76,7 +76,7 @@ cards, so the complete game is playable without a wallet.
 | Solana                    | `@solana/web3.js`, Umi, Metaplex Core      |
 | Database                  | Turso / libSQL through Kysely              |
 | Hosting                   | Cloudflare Workers + Workers Static Assets |
-| Toolchain pinning         | Flox                                       |
+| Toolchain pinning         | Nix                                        |
 
 The domain layer uses Effect Schema for every client/server contract. API handlers are composed with
 `Effect.gen`, and the Solana verifier and Turso operations are wrapped in typed Effects.
@@ -88,7 +88,7 @@ as `AVATARS`. Turso stores the object key and the profile image URL. Image bytes
 type live in R2. The Worker checks the session before serving a picture.
 
 Development uses the remote R2 bucket because the configured development database is hosted
-in Turso. Run `bunx wrangler login` if Cloudflare authentication is missing. The account tests
+in Turso. Run `wrangler login` if Cloudflare authentication is missing. The account tests
 use disposable SQLite and a local R2 emulator with remote bindings explicitly disabled.
 Run `bun run test:account` for storage tests and the passkey browser flow.
 
@@ -108,22 +108,29 @@ retained as history, and there is no fallback to database image storage.
 
 ### 1. Activate the pinned environment
 
+Install Nix with `nix-command` and `flakes` enabled. From the repository root on Apple Silicon or Linux (x86-64 or ARM64), run
+
 ```sh
-flox activate
-bun install
+nix develop
+bun install --frozen-lockfile
 ```
 
-Flox pins Bun, Node, Turso CLI, Wrangler, Solana CLI, Rust/Cargo, rustfmt, Clippy, SOPS, and age through the manifest and lockfile.
-Application dependencies are locked in `bun.lock`. Flox works on macOS and Linux; no separate Nix
-installation or system rebuild is needed for the development workflow.
+The first shell downloads the compiler and browser and builds the Solana Cargo plugin.
+For subsequent sessions, run `nix develop` or use `nix develop -c bun run dev:local`.
+If you use direnv, `direnv allow` activates the flake when you enter the repository.
+
+The flake pins Bun, Node, Git, TypeScript, Oxfmt, Oxlint, Lefthook, Gitleaks,
+Turso, Wrangler, envchain, SOPS, age, the browser for Playwright, Rust and the
+Solana toolchain. Bun and Cargo resolve application libraries and build plugins
+from `bun.lock` and `Cargo.lock`. Tests import Wrangler's JavaScript API from
+the workspace. Development servers use the Nix Wrangler executable.
+
+Git hooks and GitHub Actions use the smaller `nix build .#ci --no-link` toolset.
+After the initial install, commits can run outside the shell if Git can find Nix.
 
 ### 2. Put your local settings in Keychain
 
-On macOS, install envchain once:
-
-```sh
-brew install envchain
-```
+Skip this step for `dev:local`. The Nix shell includes envchain for macOS Keychain access.
 
 If you have the existing plaintext `.env`, import it without printing its contents:
 
@@ -298,7 +305,7 @@ TURSO_DATABASE_URL="$TURSO_URL" TURSO_AUTH_TOKEN="$TURSO_TOKEN" bun run scripts/
 ## Deployment notes (for future releases)
 
 ```sh
-flox activate
+nix develop
 wrangler login
 
 wrangler secret put TURSO_DATABASE_URL --name wikigems
