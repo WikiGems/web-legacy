@@ -1,7 +1,3 @@
-mod catalog;
-mod chain;
-mod sim;
-
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
@@ -25,7 +21,7 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
-use crate::sim::{DemoWorld, PlayerAction, TickBroadcast};
+use wikigems_simulation::{DemoWorld, PlayerAction, TickBroadcast};
 
 #[derive(Clone)]
 struct AppState {

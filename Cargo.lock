@@ -5290,27 +5290,13 @@ dependencies = [
 name = "wikigems-demo-server"
 version = "0.1.0"
 dependencies = [
- "anchor-lang",
- "anchor-spl",
  "axum",
  "futures-util",
- "litesvm",
- "mpl-core",
- "rand 0.9.5",
- "rand_chacha 0.9.0",
  "serde",
  "serde_json",
- "solana-account",
- "solana-clock 3.2.1",
- "solana-keypair",
- "solana-message 4.6.0",
- "solana-program-option",
- "solana-program-pack",
- "solana-signer",
- "solana-transaction",
  "tokio",
  "tower-http",
- "wikigems-program",
+ "wikigems-simulation",
 ]
 
 [[package]]
@@ -5329,6 +5315,29 @@ dependencies = [
  "solana-program-pack",
  "solana-signer",
  "solana-transaction",
+]
+
+[[package]]
+name = "wikigems-simulation"
+version = "0.1.0"
+dependencies = [
+ "anchor-lang",
+ "anchor-spl",
+ "litesvm",
+ "mpl-core",
+ "rand 0.9.5",
+ "rand_chacha 0.9.0",
+ "serde",
+ "serde_json",
+ "solana-account",
+ "solana-clock 3.2.1",
+ "solana-keypair",
+ "solana-message 4.6.0",
+ "solana-program-option",
+ "solana-program-pack",
+ "solana-signer",
+ "solana-transaction",
+ "wikigems-program",
 ]
 
 [[package]]
