@@ -1,0 +1,29 @@
+name: Dependency review
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review, reopened]
+    paths:
+      - "**/package.json"
+      - "**/bun.lock"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request:
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.user.login != 'osbyrne' &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # Only use the PR number. Never check out or execute PR code here.
+      - name: Request the repository owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" -f 'reviewers[]=osbyrne'

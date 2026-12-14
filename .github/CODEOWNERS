@@ -6,3 +6,10 @@
 /.github/ @osbyrne
 /migrations/ @osbyrne
 /programs/ @osbyrne
+
+# Dependency-only PRs use dependency-review.yml to request human review
+# without notifying the owner for every Dependabot update.
+package.json
+bun.lock
+Cargo.toml
+Cargo.lock
