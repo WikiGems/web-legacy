@@ -87,7 +87,7 @@ export const getRepoSlug = (): {
   readonly owner: string;
   readonly repo: string;
 } => {
-  const slug = process.env.GITHUB_REPOSITORY ?? "WikiGems/web-legacy";
+  const slug = process.env.GITHUB_REPOSITORY ?? "WikiGems/wikigems";
   const [owner, repo] = slug.split("/");
   if (!owner || !repo) {
     throw new Error(`Invalid GITHUB_REPOSITORY: ${slug}`);
