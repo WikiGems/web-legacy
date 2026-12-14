@@ -33,7 +33,7 @@ export default Alchemy.Stack(
       Config.withDefault("WikiGems"),
     );
     const repository = yield* Config.String("GITHUB_REPO_NAME").pipe(
-      Config.withDefault("web-legacy"),
+      Config.withDefault("wikigems"),
     );
 
     const repo = yield* GitHub.Repository("Repository", {
