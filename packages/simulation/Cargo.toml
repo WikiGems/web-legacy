@@ -19,7 +19,7 @@ solana-message = "4"
 solana-program-option = "3"
 solana-program-pack = "3"
 solana-signer = "3"
-solana-transaction = "4"
+solana-transaction = "5"
 
 rand = "0.9"
 rand_chacha = "0.9"
