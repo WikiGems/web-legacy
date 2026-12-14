@@ -13,7 +13,7 @@ litesvm.workspace = true
 wikigems-program = { path = "../../programs/wikigems" }
 
 solana-account = "4"
-solana-clock = "3.2"
+solana-clock = "4.0"
 solana-keypair = "3"
 solana-message = "4"
 solana-program-option = "3"
