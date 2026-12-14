@@ -12,7 +12,7 @@ mpl-core.workspace = true
 litesvm.workspace = true
 wikigems-program = { path = "../../programs/wikigems" }
 
-solana-account = "4"
+solana-account = "5"
 solana-clock = "3.2"
 solana-keypair = "3"
 solana-message = "4"
