@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation rec {
     mkdir -p "$out/v${version}/platform-tools"
     # Linux LLDB requires Python 3.10 and terminal libraries outside the build SDK.
     tar -xjf "$src" -C "$out/v${version}/platform-tools" \
-      ${lib.optionalString stdenv.hostPlatform.isLinux "--exclude='*/bin/lldb*' --exclude='*/lib/liblldb*'"}
+      ${lib.optionalString stdenv.hostPlatform.isLinux "--exclude='*/bin/lldb*' --exclude='*/lib/liblldb*' --exclude='*/dist-packages/lldb'"}
     # The release links to a debugger helper absent from the SDK.
     find "$out" -type l -name lldb-argdumper -xtype l -delete
   '';
